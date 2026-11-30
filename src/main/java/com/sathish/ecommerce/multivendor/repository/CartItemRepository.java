@@ -1,8 +1,11 @@
 package com.sathish.ecommerce.multivendor.repository;
 
-import com.sathish.ecommerce.multivendor.model.CartItem;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface CartItemRepository extends JpaRepository<CartItem, Long> {
+import com.sathish.ecommerce.multivendor.modal.Cart;
+import com.sathish.ecommerce.multivendor.modal.CartItem;
+import com.sathish.ecommerce.multivendor.modal.Product;
 
+public interface CartItemRepository extends JpaRepository<CartItem, Long> {
+    CartItem findByCartAndProductAndSize(Cart cart, Product product, String size);
 }

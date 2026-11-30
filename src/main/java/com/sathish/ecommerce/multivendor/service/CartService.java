@@ -5,7 +5,7 @@ import com.sathish.ecommerce.multivendor.modal.Product;
 import com.sathish.ecommerce.multivendor.modal.User;
 import com.sathish.ecommerce.multivendor.modal.Cart;
 
-public interface CratService {
+public interface CartService {
     public CartItem addCartItem(
             User user,
             Product product,

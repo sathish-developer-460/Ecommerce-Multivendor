@@ -10,11 +10,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
-// import lombok.AllArgsConstructor;
-// import lombok.EqualsAndHashCode;
-// import lombok.Getter;
-// import lombok.NoArgsConstructor;
-// import lombok.Setter;
 import lombok.*;
 
 @Entity
@@ -22,7 +17,7 @@ import lombok.*;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@EqualsAndHashCode
+
 public class Cart {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
