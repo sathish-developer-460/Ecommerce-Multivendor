@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.sathish.ecommerce.multivendor.domain.AccountStatus;
 import com.sathish.ecommerce.multivendor.modal.Seller;
+import com.sathish.ecommerce.multivendor.modal.SellerReport;
 import com.sathish.ecommerce.multivendor.modal.VerificationCode;
 import com.sathish.ecommerce.multivendor.request.LoginRequest;
 import com.sathish.ecommerce.multivendor.response.ApiResponse;
@@ -26,6 +27,7 @@ import com.sathish.ecommerce.multivendor.response.AuthResponse;
 import com.sathish.ecommerce.multivendor.repository.VerificationCodeRepository;
 import com.sathish.ecommerce.multivendor.service.AuthService;
 import com.sathish.ecommerce.multivendor.service.EmailService;
+import com.sathish.ecommerce.multivendor.service.SellerReportService;
 import com.sathish.ecommerce.multivendor.service.SellerService;
 
 import com.sathish.ecommerce.multivendor.service.VerificationService;
@@ -41,6 +43,7 @@ public class SellerController {
 
     private final AuthService authService;
     private final SellerService sellerService;
+    private final SellerReportService sellerReportService;
     private final VerificationService verificationService;
     private final EmailService emailService;
     private final VerificationCodeRepository verificationCodeRepository;
@@ -122,6 +125,16 @@ public class SellerController {
     public ResponseEntity<Seller> getSellerByJwt(@RequestHeader("Authorization") String jwt) throws Exception {
         Seller seller = sellerService.getSellerProfile(jwt);
         return new ResponseEntity<>(seller, HttpStatus.OK);
+    }
+
+    @GetMapping("/report")
+    public ResponseEntity<SellerReport> getSellerReport(
+            // we have to grap the jwt token from Authorization Token
+            @RequestHeader("Authorization") String jwt) throws Exception {
+        // by using the jwt token we can find the seller profile
+        Seller seller = sellerService.getSellerProfile(jwt);
+        SellerReport report = sellerReportService.getSellerReport(seller);
+        return new ResponseEntity<>(report, HttpStatus.OK);
     }
 
     @GetMapping
