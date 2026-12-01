@@ -43,6 +43,8 @@ public class OrderController {
     private final SellerService sellerService;
     private final SellerReportService sellerReportService;
     private final OrderItemService orderItemService;
+    private final PaymentService paymentService;
+    private final PaymentOrderRepository paymentOrderRepository;
 
     @GetMapping()
     public ResponseEntity<PaymentLinkResponse> createOrderHandler(
@@ -55,21 +57,21 @@ public class OrderController {
             Cart cart= cartService.findUserCart(user);
             //create order
             Set<Order> orders = orderService.createOrder(user, spippingAddress, cart);
-            //PaymentOrder paymentOrder = paymentService.createOrder(user, orders); 
+            PaymentOrder paymentOrder = paymentService.createOrder(user, orders); 
             PaymentLinkResponse response= new PaymentLinkResponse();
-            // if(paymentMethod.equals(PaymentMethod.RAZORPAY)){
-            //     PaymentLink payment= paymentService.createRazorpayPaymentLink(user, paymentOrder.getAmount(), paymentOrder.getId()); 
-            //     String paymentUrl = payment.get("short_url");
-            //     String paymentUrlId= payment.get("id");
+            if(paymentMethod.equals(PaymentMethod.RAZORPAY)){
+                PaymentLink payment= paymentService.createRazorpayPaymentLink(user, paymentOrder.getAmount(), paymentOrder.getId()); 
+                String paymentUrl = payment.get("short_url");
+                String paymentUrlId= payment.get("id");
 
-            //     response.setPayment_link_url(paymentUrl);
-            //     paymentOrder.setPaymentLinkedId(paymentUrlId);
-            //     paymentOrderRepository.save(paymentOrder);
-            // }
-            // else{
-            //     String paymentUrl= paymentService.createStringPaymentLink(user, paymentOrder.getAmount(), paymentOrder.getId());
-            //     response.setPayment_link_url(paymentUrl);
-            // }
+                response.setPayment_link_url(paymentUrl);
+                paymentOrder.setPaymentLinkedId(paymentUrlId);
+                paymentOrderRepository.save(paymentOrder);
+            }
+            else{
+                String paymentUrl= paymentService.createStringPaymentLink(user, paymentOrder.getAmount(), paymentOrder.getId());
+                response.setPayment_link_url(paymentUrl);
+            }
             return new ResponseEntity<>(response, HttpStatus.OK);
         }
 
@@ -120,4 +122,3 @@ public class OrderController {
          return ResponseEntity.ok(order);
     }
     }
-})}
