@@ -13,27 +13,23 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.sathish.ecommerce.multivendor.modal.HomeCategory;
 import com.sathish.ecommerce.multivendor.service.HomeCategoryService;
-import com.sathish.ecommerce.multivendor.service.HomeService;
 
 import lombok.RequiredArgsConstructor;
-import okhttp3.Response;
 
 @RestController
 @RequiredArgsConstructor
 public class HomeCategoryController {
     private final HomeCategoryService homeCategoryService;
-    private final HomeService homeService;
 
     @PostMapping("/home/categories")
     public ResponseEntity<Object> createHomeCategories(@RequestBody List<HomeCategory> homeCategories) {
         List<HomeCategory> categories = homeCategoryService.createCategories(homeCategories);
-        Object home = homeService.createHomePageData(categories);
-        return new ResponseEntity<>(home, HttpStatus.ACCEPTED);
+        return new ResponseEntity<>(categories, HttpStatus.ACCEPTED);
     }
 
     @GetMapping("/admin/home-category")
     public ResponseEntity<List<HomeCategory>> getHomeCategory() throws Exception {
-        List<HomeCategory> categories = homeCategoryService.getAllCategories();
+        List<HomeCategory> categories = homeCategoryService.getAllHomeCategories();
         return ResponseEntity.ok(categories);
     }
 
@@ -41,7 +37,7 @@ public class HomeCategoryController {
     @PatchMapping("/admin/home-category/{id}")
     public ResponseEntity<HomeCategory> updateHomeCategory(
             @PathVariable Long id, @RequestBody HomeCategory homeCategory) throws Exception {
-        HomeCategory updCategory = homeCategoryService.updateHomeCategory(homeCategory, id);
+        HomeCategory updatedCategory = homeCategoryService.updateHomeCategory(homeCategory, id);
         return ResponseEntity.ok(updatedCategory);
     }
 }

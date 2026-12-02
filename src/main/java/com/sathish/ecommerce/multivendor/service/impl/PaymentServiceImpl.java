@@ -2,20 +2,25 @@
 package com.sathish.ecommerce.multivendor.service.impl;
 
 import com.razorpay.RazorpayClient;
+import com.razorpay.PaymentLink;
 import com.sathish.ecommerce.multivendor.domain.PaymentOrderStatus;
+import com.sathish.ecommerce.multivendor.modal.Order;
 import com.sathish.ecommerce.multivendor.modal.User;
-import com.sathish.ecommerce.multivendor.model.PaymentOrder;
+import com.sathish.ecommerce.multivendor.modal.PaymentOrder;
 import com.sathish.ecommerce.multivendor.repository.OrderRepository;
 import com.sathish.ecommerce.multivendor.repository.PaymentOrderRepository;
 // If PaymentOrder does not exist, define a placeholder below (remove if already defined elsewhere)
 // package com.sathish.ecommerce.multivendor.model;
 // public class PaymentOrder {}
 import com.sathish.ecommerce.multivendor.service.PaymentService;
-import com.stripe.model.billingportal.Session;
-import com.stripe.param.billingportal.SessionCreateParams;
+import com.stripe.Stripe;
+import com.stripe.model.checkout.Session;
+import com.stripe.param.checkout.SessionCreateParams;
 
 import org.json.JSONObject;
 import org.springframework.stereotype.Service;
+
+import java.util.Set;
 
 import lombok.RequiredArgsConstructor;
 
@@ -30,9 +35,9 @@ public class PaymentServiceImpl implements PaymentService {
     private String stripeSecretKey = "stripesecretKey";
 
     @Override
-    public PaymentOrder createOrder(User user, Set<Order> orders) {
+    public com.sathish.ecommerce.multivendor.modal.PaymentOrder createOrder(User user, Set<Order> orders) {
         Long amount = orders.stream().mapToLong(Order::getTotalSellingPrice).sum();
-        com.sathish.ecommerce.multivendor.modal.PaymentOrder paymentOrder = new PaymentOrder();
+        com.sathish.ecommerce.multivendor.modal.PaymentOrder paymentOrder = new com.sathish.ecommerce.multivendor.modal.PaymentOrder();
         paymentOrder.setAmount(amount);
         paymentOrder.setUser(user);
         paymentOrder.setOrders(orders);
@@ -47,9 +52,9 @@ public class PaymentServiceImpl implements PaymentService {
 
     @Override
     public PaymentOrder getPaymentOrderByPaymentId(String paymentId) {
-        PyamentOrder paymentOrder = paymentOrderRepository.findByPaymentLinkId(orderId);
+        PaymentOrder paymentOrder = paymentOrderRepository.findByPaymentLinkId(paymentId);
         if (paymentOrder == null) {
-            throw new RuntimeException("Payment Order not found with provided payment link id: " + orderId);
+            throw new RuntimeException("Payment Order not found with provided payment link id: " + paymentId);
         }
         return paymentOrder;
     }
@@ -91,11 +96,6 @@ public class PaymentServiceImpl implements PaymentService {
             customer.put("email", user.getEmail());
             paymentLinkRequest.put("customer", customer);
 
-            JSONObject customer = new JSONObject();
-            customer.put("name", user.getFullName());
-            customer.put("email", user.getEmail());
-            paymentLinkRequest.put("customer", customer);
-
             JSONObject notify = new JSONObject();
             notify.put("email", true);
             paymentLinkRequest.put("notify", notify);
@@ -103,8 +103,6 @@ public class PaymentServiceImpl implements PaymentService {
             paymentLinkRequest.put("callback_method", "get");
             PaymentLink paymentLink = razorpay.paymentLink.create(paymentLinkRequest);
 
-            String paymentLinkUrl = paymentLink.get("short_url");
-            String paymentLink = paymentLink.get("id");
             return paymentLink;
         } catch (Exception e) {
             System.out.println(e.getMessage());
@@ -118,15 +116,20 @@ public class PaymentServiceImpl implements PaymentService {
         Stripe.apiKey = stripeSecretKey;
 
         SessionCreateParams params = SessionCreateParams.builder()
-                .addPaymentMethodType(SessionCreateParams.PaymentMethodType.CARD)
                 .setMode(SessionCreateParams.Mode.PAYMENT)
                 .setSuccessUrl("http://localhost:3000/payment-success/" + orderId)
                 .setCancelUrl("http://localhost:3000/payment-cancel/" + orderId)
-                .addLineItem(SessionCreateParams.LineItem.builder().setQuantity(1L).setPriceData(SessionCreateParams.LineItem.PriceData.ProductData.builder().setName("zosh bazaar payment")
-                .build()
-            ).build()
-    ).build()
-).build();
+                .addLineItem(SessionCreateParams.LineItem.builder()
+                    .setQuantity(1L)
+                    .setPriceData(SessionCreateParams.LineItem.PriceData.builder()
+                        .setCurrency("usd")
+                        .setUnitAmount(amount * 100)
+                        .setProductData(SessionCreateParams.LineItem.PriceData.ProductData.builder()
+                            .setName("zosh bazaar payment")
+                            .build())
+                        .build())
+                    .build())
+                .build();
 
 Session session = Session.create(params);
                 return session.getUrl();

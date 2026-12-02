@@ -13,10 +13,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sathish.ecommerce.multivendor.modal.Cart;
 import com.sathish.ecommerce.multivendor.modal.Coupon;
+import com.sathish.ecommerce.multivendor.modal.User;
 import com.sathish.ecommerce.multivendor.service.CartService;
+import com.sathish.ecommerce.multivendor.service.CouponService;
 import com.sathish.ecommerce.multivendor.service.UserService;
-import com.stripe.service.CouponService;
 
 import lombok.RequiredArgsConstructor;
 
@@ -60,7 +62,7 @@ public class AdminCouponController {
     }
 
     @GetMapping("/admin/all")
-    public ResponseEntity<list<Coupon>> getAllCoupons() {
+    public ResponseEntity<List<Coupon>> getAllCoupons() {
         List<Coupon> coupons = couponService.findAllCoupons();
         return ResponseEntity.ok(coupons);
     }

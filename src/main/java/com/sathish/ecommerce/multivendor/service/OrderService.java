@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Set;
 
 import com.sathish.ecommerce.multivendor.domain.OrderStatus;
+import com.sathish.ecommerce.multivendor.modal.Cart;
 import com.sathish.ecommerce.multivendor.modal.Order;
 import com.sathish.ecommerce.multivendor.modal.OrderItem;
 import com.sathish.ecommerce.multivendor.modal.User;

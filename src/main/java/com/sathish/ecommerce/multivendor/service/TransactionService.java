@@ -1,8 +1,8 @@
 package com.sathish.ecommerce.multivendor.service;
 
-import modal.Order;
-import modal.Seller;
-import modal.Transaction;
+import com.sathish.ecommerce.multivendor.modal.Order;
+import com.sathish.ecommerce.multivendor.modal.Seller;
+import com.sathish.ecommerce.multivendor.modal.Transaction;
 import java.util.List;
 
 public interface TransactionService {

@@ -33,7 +33,25 @@ public class DealServiceImpl implements DealService {
     }
 
     @Override
-    public Deal updatDeal(Deal deal) {
-        return null;
+    public Deal updatDeal(Deal deal, Long id) {
+        Deal existingDeal= dealRepository.findById(id).orElse(null);
+        HomeCategory category= homeCategoryRepository.findById(deal.getCategory().getId().orElse())
+
+        if(existingDeal != null){
+            if(deal.getDiscount() != null){
+                existingDeal.setDiscount(deal.getDiscount());
+            }
+            if(category != null){
+                existingDeal.setCategory(category);
+            }
+            return dealRepository.save(existingDeal);
+        }
+        throw new  Exception("Deal not found");
+    }
+
+    @Override
+    public void deleteDeal(Long id) throws Exception {
+        Deal deal = dealRepository.findById(id).orElseThrow(() -> new Exception("deal not found"));
+        dealRepository.delete(deal);
     }
 }

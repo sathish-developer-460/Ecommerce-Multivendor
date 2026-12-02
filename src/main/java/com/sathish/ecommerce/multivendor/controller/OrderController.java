@@ -29,7 +29,6 @@ import com.sathish.ecommerce.multivendor.service.CartService;
 import com.sathish.ecommerce.multivendor.service.OrderService;
 import com.sathish.ecommerce.multivendor.service.SellerReportService;
 import com.sathish.ecommerce.multivendor.service.SellerService;
-import com.sathish.ecommerce.multivendor.service.OrderItemService;
 import com.sathish.ecommerce.multivendor.service.UserService;
 import com.stripe.exception.StripeException;
 
@@ -42,7 +41,6 @@ public class OrderController {
     private final CartService cartService;
     private final SellerService sellerService;
     private final SellerReportService sellerReportService;
-    private final OrderItemService orderItemService;
     private final PaymentService paymentService;
     private final PaymentOrderRepository paymentOrderRepository;
 

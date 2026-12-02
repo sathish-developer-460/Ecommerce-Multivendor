@@ -3,6 +3,7 @@ package com.sathish.ecommerce.multivendor.service;
 import com.sathish.ecommerce.multivendor.modal.Product;
 import com.sathish.ecommerce.multivendor.modal.Review;
 import com.sathish.ecommerce.multivendor.modal.User;
+import com.sathish.ecommerce.multivendor.request.CreateReviewRequest;
 
 import java.util.List;
 

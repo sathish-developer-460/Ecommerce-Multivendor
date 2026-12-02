@@ -3,6 +3,7 @@ package com.sathish.ecommerce.multivendor.service.impl;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
@@ -46,15 +47,15 @@ public class OrderServiceImpl implements OrderService {
         Map<Long, List<CartItem>> itemBySeller = cart.getCartItems().stream()
                 .collect(Collectors.groupingBy(item -> item.getProduct()
                         .getSeller().getId()));
-        Set<Order> order = new HashSet<>();
+        Set<Order> orders = new HashSet<>();
 
-        for (Map.Entry<Long, List<CartItem>> entry : itemsBySeller.entrySet()) {
+        for (Map.Entry<Long, List<CartItem>> entry : itemBySeller.entrySet()) {
             Long sellerId = entry.getKey();
             List<CartItem> items= entry.getValue();
-            int totalOrderPrice = items.stream().mapToInt(
-                CartItem: getSellingPrice
-            ).sum();
-            int totalItem = items.stream().mapToInt(CartItem:: getQuantity.sum());
+            int totalOrderPrice = items.stream()
+                    .mapToInt(item -> item.getSellingPrice())
+                    .sum();
+            int totalItem = items.stream().mapToInt(CartItem::getQuantity).sum();
             Order createdOrder = new Order();
             createdOrder.setUser(user);
             createdOrder.setSellerId(sellerId);
@@ -66,7 +67,7 @@ public class OrderServiceImpl implements OrderService {
             createdOrder.getPaymentDetails().setStatus(PaymentStatus.PENDING);
 
             Order savedOrder = orderRepository.save(createdOrder);
-            Orders.add(savedOrder);
+            orders.add(savedOrder);
 
             List<OrderItem> orderItems = new ArrayList<>();
             for(CartItem item: items){
@@ -80,7 +81,7 @@ public class OrderServiceImpl implements OrderService {
                 orderItem.setSellingPrice(item.getSellingPrice());
                 savedOrder.getOrderItems().add(orderItem);
                 OrderItem saveOrderItem = orderitemRepository.save(orderItem);
-                orderItems.add(savedOrderItem);
+                orderItems.add(saveOrderItem);
             }
         }
         return orders;
@@ -113,14 +114,14 @@ public class OrderServiceImpl implements OrderService {
     public Order cancelOrder(Long orderId, User user) {
         Order order = findOrderById(orderId);
         if (!user.getId().equals(order.getUser().getId())) {
-            throw new Exception("you don't have access to this order");
+            throw new SecurityException("you don't have access to this order");
         }
         order.setOrderStatus(OrderStatus.CANCELLED);
         return orderRepository.save(order);
     }
 
     @Override
-    public OrderItem getOrdeItemById(Long id) throws Exception {
+    public OrderItem getOrderItemById(Long id) throws Exception {
         return orderitemRepository.findById(id).orElseThrow(() -> new Exception("order item not exist..."));
 
     }
