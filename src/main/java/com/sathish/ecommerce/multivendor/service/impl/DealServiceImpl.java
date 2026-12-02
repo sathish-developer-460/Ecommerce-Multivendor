@@ -1,0 +1,39 @@
+package com.sathish.ecommerce.multivendor.service.impl;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import com.sathish.ecommerce.multivendor.modal.Deal;
+import com.sathish.ecommerce.multivendor.modal.HomeCategory;
+import com.sathish.ecommerce.multivendor.repository.DealRepository;
+import com.sathish.ecommerce.multivendor.repository.HomeCategoryRepository;
+import com.sathish.ecommerce.multivendor.service.DealService;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class DealServiceImpl implements DealService {
+    private final DealRepository dealRepository;
+    private final HomeCategoryRepository homeCategoryRepository;
+
+    @Override
+    public List<Deal> getDeals() {
+        return dealRepository.findAll();
+    }
+
+    @Override
+    public Deal createDeal(Deal deal) {
+        HomeCategory category = homeCategoryRepository.findById(deal.getCategory().getId().orElse(null));
+        Deal newDeal = dealRepository.save(deal);
+        newDeal.setCategory(category);
+        newDeal.setDiscount(deal.getDiscount());
+        return dealRepository.save(newDeal);
+    }
+
+    @Override
+    public Deal updatDeal(Deal deal) {
+        return null;
+    }
+}
