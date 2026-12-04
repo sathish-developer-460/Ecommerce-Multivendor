@@ -65,8 +65,13 @@ public class PaymentServiceImpl implements PaymentService {
     public Boolean ProceedPaymentOrder(com.sathish.ecommerce.multivendor.modal.PaymentOrder paymentOrder,
             String paymentId, String paymentLinkId) {
         if (paymentOrder.getStatus().equals(PaymentOrderStatus.PENDING)) {
-            RazorpayClient razorpay = new RazorpayClient(apiKey, apiSecret);
-            Payment payment = razorpay.payments.fetch(paymentId);
+            Payment payment;
+            try {
+                RazorpayClient razorpay = new RazorpayClient(apiKey, apiSecret);
+                payment = razorpay.payments.fetch(paymentId);
+            } catch (Exception e) {
+                throw new RuntimeException("Error verifying Razorpay payment: " + e.getMessage(), e);
+            }
             String status = payment.get("status");
             if (status.equals("captured")) {
                 Set<Order> orders = paymentOrder.getOrders();
@@ -122,19 +127,23 @@ public class PaymentServiceImpl implements PaymentService {
                 .setSuccessUrl("http://localhost:3000/payment-success/" + orderId)
                 .setCancelUrl("http://localhost:3000/payment-cancel/" + orderId)
                 .addLineItem(SessionCreateParams.LineItem.builder()
-                    .setQuantity(1L)
-                    .setPriceData(SessionCreateParams.LineItem.PriceData.builder()
-                        .setCurrency("usd")
-                        .setUnitAmount(amount * 100)
-                        .setProductData(SessionCreateParams.LineItem.PriceData.ProductData.builder()
-                            .setName("zosh bazaar payment")
-                            .build())
+                        .setQuantity(1L)
+                        .setPriceData(SessionCreateParams.LineItem.PriceData.builder()
+                                .setCurrency("usd")
+                                .setUnitAmount(amount * 100)
+                                .setProductData(SessionCreateParams.LineItem.PriceData.ProductData.builder()
+                                        .setName("zosh bazaar payment")
+                                        .build())
+                                .build())
                         .build())
-                    .build())
                 .build();
 
-Session session = Session.create(params);
-                return session.getUrl();
+        try {
+            Session session = Session.create(params);
+            return session.getUrl();
+        } catch (Exception e) {
+            throw new RuntimeException("Error creating Stripe payment link: " + e.getMessage(), e);
+        }
     }
 
 }

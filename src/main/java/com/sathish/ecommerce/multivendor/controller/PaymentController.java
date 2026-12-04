@@ -1,14 +1,14 @@
 package com.sathish.ecommerce.multivendor.controller;
 
 import com.sathish.ecommerce.multivendor.modal.Order;
+import com.sathish.ecommerce.multivendor.modal.PaymentOrder;
+import com.sathish.ecommerce.multivendor.modal.Seller;
 import com.sathish.ecommerce.multivendor.modal.SellerReport;
 import com.sathish.ecommerce.multivendor.response.ApiResponse;
 import com.sathish.ecommerce.multivendor.service.PaymentService;
-import com.sathish.ecommerce.multivendor.service.OrderService;
 import com.sathish.ecommerce.multivendor.service.SellerReportService;
 import com.sathish.ecommerce.multivendor.service.SellerService;
 import com.sathish.ecommerce.multivendor.service.TransactionService;
-import com.sathish.ecommerce.multivendor.service.UserService;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -26,10 +26,8 @@ import lombok.RequiredArgsConstructor;
 
 public class PaymentController {
     private final PaymentService paymentService;
-    private final UserService userService;
     private final SellerService sellerService;
     private final SellerReportService sellerReportService;
-    private final OrderService orderService;
     private final TransactionService transactionService;
 
     @GetMapping("/{paymentId}")
@@ -37,15 +35,13 @@ public class PaymentController {
             @PathVariable String paymentId,
             @RequestParam String paymentLinkId,
             @RequestHeader("Authorization") String jwt) throws Exception {
-        PaymentLinkResponse paymentResponse;
         PaymentOrder paymentOrder = paymentService.getPaymentOrderByPaymentId(paymentLinkId);
         boolean paymentSuccess = paymentService.ProceedPaymentOrder(paymentOrder, paymentId, paymentLinkId);
         if (paymentSuccess) {
             for (Order order : paymentOrder.getOrders()) {
                 transactionService.createTransaction(order);
                 Seller seller = sellerService.getSellerById(order.getSellerId());
-                SellerReport report = sellerReportService.getSelleerReport(seller);
-                report.setTotalOrders(report.getTotalOrder() + 1);
+                SellerReport report = sellerReportService.getSellerReport(seller);
                 report.setTotalEarnings(report.getTotalEarnings() + order.getTotalSellingPrice());
                 report.setTotalSales(report.getTotalSales() + order.getOrderItems().size());
                 sellerReportService.updateSellerReport(report);

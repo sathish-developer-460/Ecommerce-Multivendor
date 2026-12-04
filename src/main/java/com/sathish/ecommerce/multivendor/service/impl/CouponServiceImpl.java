@@ -58,7 +58,7 @@ public class CouponServiceImpl implements CouponService {
     public Cart removeCoupon(String code, User user) {
         Coupon coupon = couponRepository.findByCode(code);
         if (coupon == null) {
-            throw new Exception("coupon not found...");
+            throw new IllegalArgumentException("coupon not found...");
         }
         Cart cart = cartRepository.findByUserId(user.getId());
         double discountedPrice = (cart.getTotalSellingPrice() * coupon.getDiscountPercentage());
@@ -84,7 +84,7 @@ public class CouponServiceImpl implements CouponService {
         return couponRepository.findAll();
     }
 
-    @PreAuthorize("hasRole("ADMIN")")
+    @PreAuthorize("hasRole('ADMIN')")
     public void deleteCoupon(Long id) throws Exception{
         findCouponById(id);
             couponRepository.deleteById(id);

@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Set;
 
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -35,7 +34,6 @@ import com.sathish.ecommerce.multivendor.service.SellerReportService;
 import com.sathish.ecommerce.multivendor.service.SellerService;
 import com.sathish.ecommerce.multivendor.service.UserService;
 import com.razorpay.PaymentLink;
-import com.stripe.exception.StripeException;
 
 @RestController
 @RequiredArgsConstructor
