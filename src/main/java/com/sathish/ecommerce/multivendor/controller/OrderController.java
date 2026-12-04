@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.sathish.ecommerce.multivendor.domain.PaymentMethod;
-import com.stripe.model.Address;
+import com.sathish.ecommerce.multivendor.modal.Address;
 import com.sathish.ecommerce.multivendor.modal.Cart;
 import com.sathish.ecommerce.multivendor.modal.Order;
 import com.sathish.ecommerce.multivendor.modal.OrderItem;
@@ -91,18 +91,24 @@ public class OrderController {
     public ResponseEntity<Order> getOrderById(@PathVariable Long orderId,
             @RequestHeader("Authorization") String jwt) throws Exception {
         User user = userService.findUserByJwtToken(jwt);
-        Order orders = orderService.findOrderById(orderId);
-        return new ResponseEntity<>(orders, HttpStatus.ACCEPTED);
+        Order order = orderService.findOrderById(orderId);
+
+        if (!order.getUser().getId().equals(user.getId())) {
+            throw new SecurityException("you don't have access to this order");
+        }
+        return new ResponseEntity<>(order, HttpStatus.OK);
     }
 
     @GetMapping("/item/{orderItemId}")
     public ResponseEntity<OrderItem> getOrderItemById(@PathVariable Long orderItemId,
             @RequestHeader("Authorization") String jwt) throws Exception {
-        System.out.println("------ controller");
         User user = userService.findUserByJwtToken(jwt);
         OrderItem orderItem = orderService.getOrderItemById(orderItemId);
-        return new ResponseEntity<>(orderItem, HttpStatus.ACCEPTED);
 
+        if (!orderItem.getOrder().getUser().getId().equals(user.getId())) {
+            throw new SecurityException("you don't have access to this order item");
+        }
+        return new ResponseEntity<>(orderItem, HttpStatus.OK);
     }
 
     @PutMapping("/{orderId}/cancel")

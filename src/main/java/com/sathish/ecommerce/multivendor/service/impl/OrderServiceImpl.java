@@ -1,13 +1,18 @@
 package com.sathish.ecommerce.multivendor.service.impl;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import com.sathish.ecommerce.multivendor.domain.OrderStatus;
+import com.sathish.ecommerce.multivendor.domain.PaymentStatus;
 import com.sathish.ecommerce.multivendor.modal.Address;
 import com.sathish.ecommerce.multivendor.modal.Cart;
 import com.sathish.ecommerce.multivendor.modal.CartItem;
@@ -18,8 +23,6 @@ import com.sathish.ecommerce.multivendor.repository.AddressRepository;
 import com.sathish.ecommerce.multivendor.repository.OrderItemRepository;
 import com.sathish.ecommerce.multivendor.repository.OrderRepository;
 import com.sathish.ecommerce.multivendor.service.OrderService;
-import com.sathish.ecommerce.multivendor.domain.OrderStatus;
-import com.sathish.ecommerce.multivendor.domain.PaymentStatus;
 
 import lombok.RequiredArgsConstructor;
 
@@ -29,34 +32,35 @@ public class OrderServiceImpl implements OrderService {
 
     private final OrderRepository orderRepository;
     private final AddressRepository addressRepository;
-    private final OrderItemRepository orderitemRepository;
+    private final OrderItemRepository orderItemRepository;
 
-    public List<Order> createOrder(User user, Address shippingAddress, Cart cart) {
+    @Override
+    @Transactional
+    public Set<Order> createOrder(User user, Address shippingAddress, Cart cart) {
         if (!user.getAddresses().contains(shippingAddress)) {
             user.getAddresses().add(shippingAddress);
         }
         Address address = addressRepository.save(shippingAddress);
 
-        // brand 1 => 4 shirt
-        // brand 2 => 3 pants
-        // brand 3 => 1 watch
-        Map<Long, List<CartItem>> itemBySeller = cart.getCartItems().stream()
-                .collect(Collectors.groupingBy(item -> item.getProduct()
-                        .getSeller().getId()));
+        // one order per seller: group the cart items by the product's seller
+        Map<Long, List<CartItem>> itemsBySeller = cart.getCartItems().stream()
+                .collect(Collectors.groupingBy(item -> item.getProduct().getSeller().getId()));
+
         List<Order> orders = new ArrayList<>();
 
-        for (Map.Entry<Long, List<CartItem>> entry : itemBySeller.entrySet()) {
+        for (Map.Entry<Long, List<CartItem>> entry : itemsBySeller.entrySet()) {
             Long sellerId = entry.getKey();
             List<CartItem> items = entry.getValue();
-            int totalOrderPrice = items.stream()
-                    .mapToInt(item -> item.getSellingPrice())
-                    .sum();
+
+            int totalMrpPrice = items.stream().mapToInt(item -> item.getMrpPrice()).sum();
+            int totalSellingPrice = items.stream().mapToInt(item -> item.getSellingPrice()).sum();
             int totalItem = items.stream().mapToInt(item -> item.getQuantity()).sum();
+
             Order createdOrder = new Order();
             createdOrder.setUser(user);
             createdOrder.setSellerId(sellerId);
-            createdOrder.setTotalMrpPrice(totalOrderPrice);
-            createdOrder.setTotalSellingPrice(totalOrderPrice);
+            createdOrder.setTotalMrpPrice(totalMrpPrice);
+            createdOrder.setTotalSellingPrice(totalSellingPrice);
             createdOrder.setTotalItem(totalItem);
             createdOrder.setShippAddress(address);
             createdOrder.setOrderStatus(OrderStatus.PENDING);
@@ -65,7 +69,6 @@ public class OrderServiceImpl implements OrderService {
             Order savedOrder = orderRepository.save(createdOrder);
             orders.add(savedOrder);
 
-            List<OrderItem> orderItems = new ArrayList<>();
             for (CartItem item : items) {
                 OrderItem orderItem = new OrderItem();
                 orderItem.setOrder(savedOrder);
@@ -74,18 +77,19 @@ public class OrderServiceImpl implements OrderService {
                 orderItem.setSize(item.getSize());
                 orderItem.setUserId(item.getUserId());
                 orderItem.setSellingPrice(item.getSellingPrice());
+
                 savedOrder.getOrderItems().add(orderItem);
-                OrderItem saveOrderItem = orderitemRepository.save(orderItem);
-                orderItems.add(saveOrderItem);
+                orderItemRepository.save(orderItem);
             }
         }
-        return orders;
+        // build the Set only after all orders are finished
+        return new HashSet<>(orders);
     }
 
     @Override
     public Order findOrderById(long id) {
         return orderRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("order not found...."));
+                .orElseThrow(() -> new RuntimeException("order not found with id " + id));
     }
 
     @Override
@@ -95,7 +99,9 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public List<Order> sellersOrder(Long sellerId) {
-        return orderRepository.findBySeller(sellerId);
+        return orderRepository.findAll().stream()
+                .filter(order -> Objects.equals(order.getSellerId(), sellerId))
+                .collect(Collectors.toList());
     }
 
     @Override
@@ -117,7 +123,7 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public OrderItem getOrderItemById(Long id) throws Exception {
-        return orderitemRepository.findById(id).orElseThrow(() -> new Exception("order item not exist..."));
-
+        return orderItemRepository.findById(id)
+                .orElseThrow(() -> new Exception("order item not exist..."));
     }
 }

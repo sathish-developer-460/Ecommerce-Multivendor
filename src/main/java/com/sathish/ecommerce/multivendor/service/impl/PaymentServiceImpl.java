@@ -1,45 +1,52 @@
-
 package com.sathish.ecommerce.multivendor.service.impl;
 
-import com.razorpay.RazorpayClient;
-import com.razorpay.PaymentLink;
+import java.util.Set;
+
+import org.json.JSONObject;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+
 import com.razorpay.Payment;
+import com.razorpay.PaymentLink;
+import com.razorpay.RazorpayClient;
 import com.sathish.ecommerce.multivendor.domain.PaymentOrderStatus;
 import com.sathish.ecommerce.multivendor.domain.PaymentStatus;
 import com.sathish.ecommerce.multivendor.modal.Order;
-import com.sathish.ecommerce.multivendor.modal.User;
 import com.sathish.ecommerce.multivendor.modal.PaymentOrder;
+import com.sathish.ecommerce.multivendor.modal.User;
 import com.sathish.ecommerce.multivendor.repository.OrderRepository;
 import com.sathish.ecommerce.multivendor.repository.PaymentOrderRepository;
-// If PaymentOrder does not exist, define a placeholder below (remove if already defined elsewhere)
-// package com.sathish.ecommerce.multivendor.model;
-// public class PaymentOrder {}
 import com.sathish.ecommerce.multivendor.service.PaymentService;
 import com.stripe.Stripe;
 import com.stripe.model.checkout.Session;
 import com.stripe.param.checkout.SessionCreateParams;
-
-import org.json.JSONObject;
-import org.springframework.stereotype.Service;
-
-import java.util.Set;
 
 import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
 public class PaymentServiceImpl implements PaymentService {
-    // Implement the methods from PaymentService interface here
-    private PaymentOrderRepository paymentOrderRepository;
-    private OrderRepository orderRepository;
-    private String apiKey = "apikey";
-    private String apiSecret = "apiSecret";
-    private String stripeSecretKey = "stripesecretKey";
+
+    // must be final, or @RequiredArgsConstructor won't inject them and they stay
+    // null
+    private final PaymentOrderRepository paymentOrderRepository;
+    private final OrderRepository orderRepository;
+
+    // keys come from application.properties, never from source code
+    @Value("${razorpay.api.key:}")
+    private String apiKey;
+
+    @Value("${razorpay.api.secret:}")
+    private String apiSecret;
+
+    @Value("${stripe.api.key:}")
+    private String stripeSecretKey;
 
     @Override
-    public com.sathish.ecommerce.multivendor.modal.PaymentOrder createOrder(User user, Set<Order> orders) {
-        Long amount = orders.stream().mapToLong(Order::getTotalSellingPrice).sum();
-        com.sathish.ecommerce.multivendor.modal.PaymentOrder paymentOrder = new com.sathish.ecommerce.multivendor.modal.PaymentOrder();
+    public PaymentOrder createOrder(User user, Set<Order> orders) {
+        Long amount = orders.stream().mapToLong(order -> order.getTotalSellingPrice()).sum();
+
+        PaymentOrder paymentOrder = new PaymentOrder();
         paymentOrder.setAmount(amount);
         paymentOrder.setUser(user);
         paymentOrder.setOrders(orders);
@@ -62,8 +69,7 @@ public class PaymentServiceImpl implements PaymentService {
     }
 
     @Override
-    public Boolean ProceedPaymentOrder(com.sathish.ecommerce.multivendor.modal.PaymentOrder paymentOrder,
-            String paymentId, String paymentLinkId) {
+    public Boolean ProceedPaymentOrder(PaymentOrder paymentOrder, String paymentId, String paymentLinkId) {
         if (paymentOrder.getStatus().equals(PaymentOrderStatus.PENDING)) {
             Payment payment;
             try {
@@ -92,12 +98,14 @@ public class PaymentServiceImpl implements PaymentService {
 
     @Override
     public PaymentLink createRazorpayPaymentLink(User user, Long amount, Long orderId) {
-        amount = amount * 100; // Convert to paise
+        long amountInPaise = amount * 100;
         try {
             RazorpayClient razorpay = new RazorpayClient(apiKey, apiSecret);
+
             JSONObject paymentLinkRequest = new JSONObject();
-            paymentLinkRequest.put("amount", amount);
+            paymentLinkRequest.put("amount", amountInPaise);
             paymentLinkRequest.put("currency", "INR");
+
             JSONObject customer = new JSONObject();
             customer.put("name", user.getFullName());
             customer.put("email", user.getEmail());
@@ -106,15 +114,13 @@ public class PaymentServiceImpl implements PaymentService {
             JSONObject notify = new JSONObject();
             notify.put("email", true);
             paymentLinkRequest.put("notify", notify);
+
             paymentLinkRequest.put("callback_url", "http://localhost:3000/payment-success/" + orderId);
             paymentLinkRequest.put("callback_method", "get");
-            PaymentLink paymentLink = razorpay.paymentLink.create(paymentLinkRequest);
 
-            return paymentLink;
+            return razorpay.paymentLink.create(paymentLinkRequest);
         } catch (Exception e) {
-            System.out.println(e.getMessage());
-            throw new RuntimeException("Error creating Razorpay payment link: " +
-                    e.getMessage());
+            throw new RuntimeException("Error creating Razorpay payment link: " + e.getMessage(), e);
         }
     }
 
@@ -145,5 +151,4 @@ public class PaymentServiceImpl implements PaymentService {
             throw new RuntimeException("Error creating Stripe payment link: " + e.getMessage(), e);
         }
     }
-
 }
