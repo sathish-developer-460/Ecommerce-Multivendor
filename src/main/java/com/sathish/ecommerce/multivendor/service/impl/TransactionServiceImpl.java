@@ -1,9 +1,15 @@
 package com.sathish.ecommerce.multivendor.service.impl;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import com.sathish.ecommerce.multivendor.modal.Order;
-import com.stripe.model.tax.Transaction;
+import com.sathish.ecommerce.multivendor.modal.Seller;
+import com.sathish.ecommerce.multivendor.modal.Transaction;
+import com.sathish.ecommerce.multivendor.repository.SellerRepository;
+import com.sathish.ecommerce.multivendor.repository.TransactionRepository;
+import com.sathish.ecommerce.multivendor.service.TransactionService;
 
 import lombok.RequiredArgsConstructor;
 
@@ -11,14 +17,11 @@ import lombok.RequiredArgsConstructor;
 @Service
 public class TransactionServiceImpl implements TransactionService {
     private final TransactionRepository transactionRepository;
-
-    public TransactionServiceImpl(TransactionRepository transactionRepository) {
-        this.transactionRepository = transactionRepository;
-    }
+    private final SellerRepository sellerRepository;
 
     @Override
     public Transaction createTransaction(Order order) {
-        Seller seller = sellerRepository.findById(order.getSellerId().get())
+        Seller seller = sellerRepository.findById(order.getSellerId())
                 .orElseThrow(() -> new RuntimeException("Seller not found with id: " + order.getSellerId()));
         Transaction transaction = new Transaction();
         transaction.setSeller(seller);
@@ -36,5 +39,4 @@ public class TransactionServiceImpl implements TransactionService {
     public List<Transaction> getAllTransactions() {
         return transactionRepository.findAll();
     }
-
 }

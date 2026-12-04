@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import com.sathish.ecommerce.multivendor.modal.HomeCategory;
 import com.sathish.ecommerce.multivendor.repository.HomeCategoryRepository;
 import com.sathish.ecommerce.multivendor.service.HomeCategoryService;
+import com.sathish.ecommerce.multivendor.service.impl.HomeCategoryServiceImpl;
 
 import lombok.RequiredArgsConstructor;
 
@@ -16,7 +17,7 @@ public class HomeCategoryServiceImpl implements HomeCategoryService {
     private final HomeCategoryRepository homeCategoryRepository;
 
     @Override
-    public HomeCategory creatHomeCategory(HomeCategory homeCategory) {
+    public HomeCategory createHomeCategory(HomeCategory homeCategory) {
         return homeCategoryRepository.save(homeCategory);
     }
 

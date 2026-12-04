@@ -1,7 +1,8 @@
-package com.sathish.ecommerce.multivendor.service;
+package com.sathish.ecommerce.multivendor.service.impl;
 
 import org.springframework.stereotype.Service;
 
+import com.sathish.ecommerce.multivendor.service.SellerReportService;
 import com.sathish.ecommerce.multivendor.modal.Seller;
 import com.sathish.ecommerce.multivendor.modal.SellerReport;
 import com.sathish.ecommerce.multivendor.repository.SellerReportRepository;
@@ -10,6 +11,10 @@ import com.sathish.ecommerce.multivendor.repository.SellerReportRepository;
 public class SellerReportServiceImpl implements SellerReportService {
 
     private final SellerReportRepository sellerReportRepository;
+
+    public SellerReportServiceImpl(SellerReportRepository sellerReportRepository) {
+        this.sellerReportRepository = sellerReportRepository;
+    }
 
     @Override
     public SellerReport getSellerReport(Seller seller) {
@@ -23,7 +28,7 @@ public class SellerReportServiceImpl implements SellerReportService {
     }
 
     @Override
-    public SellerReport updateSellerReport(String sellerReport) {
+    public SellerReport updateSellerReport(SellerReport sellerReport) {
         return sellerReportRepository.save(sellerReport);
     }
 }

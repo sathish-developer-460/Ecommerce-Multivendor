@@ -1,5 +1,6 @@
 package com.sathish.ecommerce.multivendor.service.impl;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -36,7 +37,8 @@ public class HomeServiceImpl implements HomeService {
         List<Deal> createdDeals = new ArrayList<>();
 
         if (dealRepository.findAll().isEmpty()) {
-            List<Deal> deals = allCategories.stream().filter(category.getSection() == HomeCategorySection.DEALS)
+            List<Deal> deals = allCategories.stream()
+                    .filter(category -> category.getSection() == HomeCategorySection.DEALS)
                     // here discount is the 10
                     .map(category -> new Deal(null, 10, category)) // Assuming a
                     .collect(Collectors.toList());

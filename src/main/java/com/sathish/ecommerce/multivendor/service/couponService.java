@@ -5,7 +5,7 @@ import com.sathish.ecommerce.multivendor.modal.Coupon;
 import com.sathish.ecommerce.multivendor.modal.User;
 import java.util.List;
 
-public interface couponService {
+public interface CouponService {
     Cart applyCoupon(String code, double orderValue, User user);
 
     Cart removeCoupon(String code, User user);

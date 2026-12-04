@@ -3,7 +3,9 @@ package com.sathish.ecommerce.multivendor.service.impl;
 
 import com.razorpay.RazorpayClient;
 import com.razorpay.PaymentLink;
+import com.razorpay.Payment;
 import com.sathish.ecommerce.multivendor.domain.PaymentOrderStatus;
+import com.sathish.ecommerce.multivendor.domain.PaymentStatus;
 import com.sathish.ecommerce.multivendor.modal.Order;
 import com.sathish.ecommerce.multivendor.modal.User;
 import com.sathish.ecommerce.multivendor.modal.PaymentOrder;
@@ -69,7 +71,7 @@ public class PaymentServiceImpl implements PaymentService {
             if (status.equals("captured")) {
                 Set<Order> orders = paymentOrder.getOrders();
                 for (Order order : orders) {
-                    order.setPaymentStatus(PaymentOrderStatus.COMPLETED);
+                    order.setPaymentStatus(PaymentStatus.COMPLETED);
                     orderRepository.save(order);
                 }
                 paymentOrder.setStatus(PaymentOrderStatus.SUCCESS);

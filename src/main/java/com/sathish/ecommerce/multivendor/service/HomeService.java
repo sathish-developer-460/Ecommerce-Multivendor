@@ -1,7 +1,7 @@
 package com.sathish.ecommerce.multivendor.service;
 
-import modal.HomeCategory;
-import modal.Home;
+import com.sathish.ecommerce.multivendor.modal.HomeCategory;
+import com.sathish.ecommerce.multivendor.modal.Home;
 import java.util.List;
 
 public interface HomeService {

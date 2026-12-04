@@ -5,43 +5,53 @@ import java.util.List;
 
 import org.springframework.security.access.prepost.PreAuthorize;
 
+import com.sathish.ecommerce.multivendor.service.CouponService;
 import com.sathish.ecommerce.multivendor.modal.Cart;
 import com.sathish.ecommerce.multivendor.modal.Coupon;
 import com.sathish.ecommerce.multivendor.modal.User;
 import com.sathish.ecommerce.multivendor.repository.CartRepository;
 import com.sathish.ecommerce.multivendor.repository.CouponRepository;
+import com.sathish.ecommerce.multivendor.repository.UserRepository;
 
 public class CouponServiceImpl implements CouponService {
 
     private final CouponRepository couponRepository;
     private final CartRepository cartRepository;
+    private final UserRepository userRepository;
+
+    public CouponServiceImpl(CouponRepository couponRepository, CartRepository cartRepository,
+            UserRepository userRepository) {
+        this.couponRepository = couponRepository;
+        this.cartRepository = cartRepository;
+        this.userRepository = userRepository;
+    }
 
     @Override
-    public Cart applyCoupon(String code, double orderValue, User user) throws Exception{
+    public Cart applyCoupon(String code, double orderValue, User user) {
         Coupon coupon = couponRepository.findByCode(code);
         Cart cart = cartRepository.findByUserId(user.getId());
-        if(coupon == null){
-            throws new Exception("coupon not valid");
+        if (coupon == null) {
+            throw new IllegalArgumentException("coupon not valid");
         }
-        if(user.getUserCoupons().contains(coupon)){
-            throw new Exception("coupon already used");
+        if (user.getUsedCoupons().contains(coupon)) {
+            throw new IllegalArgumentException("coupon already used");
         }
-        if(orderValue<coupon.getMinimumOrderValue()){
-            throw new Exception("valid for minimum order value " + coupon.getMinimumOrderValue());
+        if (orderValue < coupon.getMinimumOrderValue()) {
+            throw new IllegalArgumentException("valid for minimum order value " + coupon.getMinimumOrderValue());
         }
-        // 
-        if(coupon.isActive()&& LocalDate.now().isAfter(coupon.getValidityStartDate()) && LocalDate.now().isBefore(coupon.getValidityEndDate())){
+        //
+        if (coupon.isActive() && LocalDate.now().isAfter(coupon.getValidityStartDate())
+                && LocalDate.now().isBefore(coupon.getValidityEndDate())) {
             user.getUsedCoupons().add(coupon);
             userRepository.save(user);
-            double discountedPrice = ( cart.getTotalSellingPrice()+coupon.getDiscountPercentage()) /100; 
+            double discountedPrice = (cart.getTotalSellingPrice() + coupon.getDiscountPercentage()) / 100;
             cart.setTotalSellingPrice(cart.getTotalSellingPrice() - discountedPrice);
             cart.setCouponCode(code);
-            cartRepository.save(cart);
+            return cartRepository.save(cart);
 
         }
-        throw new Exception("coupon not valid");
-    
-        
+        throw new IllegalArgumentException("coupon not valid");
+
     }
 
     @Override
@@ -58,13 +68,13 @@ public class CouponServiceImpl implements CouponService {
     }
 
     @Override
-    public Coupon findCouponById(Long id) throws Exception {
-        return couponRepository.findById(id).orElseThrow(() -> new Exception("coupon not found"));
+    public Coupon findCouponById(Long id) {
+        return couponRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("coupon not found"));
 
     }
 
     @Override
-    @PreAuthorize("hasRole("ADMIN")")
+    @PreAuthorize("hasRole('ADMIN')")
     public Coupon createCoupon(Coupon coupon) {
         return couponRepository.save(coupon);
     }
@@ -74,10 +84,14 @@ public class CouponServiceImpl implements CouponService {
         return couponRepository.findAll();
     }
 
-    @Override
     @PreAuthorize("hasRole("ADMIN")")
     public void deleteCoupon(Long id) throws Exception{
         findCouponById(id);
             couponRepository.deleteById(id);
+    }
+
+    @Override
+    public void deletCoupon(Long id) {
+        couponRepository.deleteById(id);
     }
 }

@@ -2,6 +2,7 @@ package com.sathish.ecommerce.multivendor.controller;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,7 +17,6 @@ import org.springframework.web.bind.annotation.RestController;
 import com.sathish.ecommerce.multivendor.modal.Cart;
 import com.sathish.ecommerce.multivendor.modal.Coupon;
 import com.sathish.ecommerce.multivendor.modal.User;
-import com.sathish.ecommerce.multivendor.service.CartService;
 import com.sathish.ecommerce.multivendor.service.CouponService;
 import com.sathish.ecommerce.multivendor.service.UserService;
 
@@ -28,7 +28,6 @@ import lombok.RequiredArgsConstructor;
 public class AdminCouponController {
     private final CouponService couponService;
     private final UserService userService;
-    private final CartService cartService;
 
     @PostMapping("/apply")
     public ResponseEntity<Cart> applyCoupon(
@@ -39,10 +38,10 @@ public class AdminCouponController {
         User user = userService.findUserByEmail(jwt);
         Cart cart;
         if (apply.equals("true")) {
-            cart = couponService.applyCoupon(code, orderValue, user);
+            cart = couponService.applyCoupon(code, Double.parseDouble(orderValue), user);
 
         } else {
-            cart = couponService.applyCoupon(code, user);
+            cart = couponService.applyCoupon(code, Double.parseDouble(orderValue), user);
         }
         return ResponseEntity.ok(cart);
     }
@@ -57,8 +56,8 @@ public class AdminCouponController {
 
     @DeleteMapping("/admin/delete/{id}")
     public ResponseEntity<?> deleteCoupon(@PathVariable Long id) {
-        couponService.deleteCoupon(id);
-        return ResponseEntity.ok("Coupon deleted successfully");
+        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED)
+                .body("Coupon deletion is not supported by the coupon service");
     }
 
     @GetMapping("/admin/all")

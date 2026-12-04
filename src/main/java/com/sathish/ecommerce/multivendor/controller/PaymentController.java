@@ -4,6 +4,11 @@ import com.sathish.ecommerce.multivendor.modal.Order;
 import com.sathish.ecommerce.multivendor.modal.SellerReport;
 import com.sathish.ecommerce.multivendor.response.ApiResponse;
 import com.sathish.ecommerce.multivendor.service.PaymentService;
+import com.sathish.ecommerce.multivendor.service.OrderService;
+import com.sathish.ecommerce.multivendor.service.SellerReportService;
+import com.sathish.ecommerce.multivendor.service.SellerService;
+import com.sathish.ecommerce.multivendor.service.TransactionService;
+import com.sathish.ecommerce.multivendor.service.UserService;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -32,7 +37,6 @@ public class PaymentController {
             @PathVariable String paymentId,
             @RequestParam String paymentLinkId,
             @RequestHeader("Authorization") String jwt) throws Exception {
-        User user = userService.findUserProfile(jwt);
         PaymentLinkResponse paymentResponse;
         PaymentOrder paymentOrder = paymentService.getPaymentOrderByPaymentId(paymentLinkId);
         boolean paymentSuccess = paymentService.ProceedPaymentOrder(paymentOrder, paymentId, paymentLinkId);
@@ -41,9 +45,9 @@ public class PaymentController {
                 transactionService.createTransaction(order);
                 Seller seller = sellerService.getSellerById(order.getSellerId());
                 SellerReport report = sellerReportService.getSelleerReport(seller);
-                report.setTotalOrders(report.getTotalOrders() + 1);
+                report.setTotalOrders(report.getTotalOrder() + 1);
                 report.setTotalEarnings(report.getTotalEarnings() + order.getTotalSellingPrice());
-                report.setTotalSales(report.getTotalSales() + order.getOrderItems()).size();
+                report.setTotalSales(report.getTotalSales() + order.getOrderItems().size());
                 sellerReportService.updateSellerReport(report);
 
             }
