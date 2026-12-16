@@ -1,15 +1,17 @@
 package com.sathish.ecommerce.multivendor.service.impl;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import com.sathish.ecommerce.multivendor.modal.Product;
 import com.sathish.ecommerce.multivendor.modal.Review;
 import com.sathish.ecommerce.multivendor.modal.User;
 import com.sathish.ecommerce.multivendor.repository.ReviewRepository;
 import com.sathish.ecommerce.multivendor.request.CreateReviewRequest;
 import com.sathish.ecommerce.multivendor.service.ReviewService;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class ReviewServiceImpl implements ReviewService {
     @Autowired
     private ReviewRepository reviewRepository;
@@ -35,7 +37,7 @@ public class ReviewServiceImpl implements ReviewService {
     @Override
     public Review updateReview(Long reviewId, String reviewText, double rating, Long userId) {
         Review review = getReviewById(reviewId);
-        if (!review.getUser().getId().equals(userId)) {
+        if (review.getUser().getId().equals(userId)) {
             review.setReviewText(reviewText);
             review.setRating((int) rating);
             return reviewRepository.save(review);
