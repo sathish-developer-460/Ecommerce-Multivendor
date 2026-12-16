@@ -61,7 +61,7 @@ public class PaymentServiceImpl implements PaymentService {
 
     @Override
     public PaymentOrder getPaymentOrderByPaymentId(String paymentId) {
-        PaymentOrder paymentOrder = paymentOrderRepository.findByPaymentLinkId(paymentId);
+        PaymentOrder paymentOrder = paymentOrderRepository.findByPaymentLinkedId(paymentId);
         if (paymentOrder == null) {
             throw new RuntimeException("Payment Order not found with provided payment link id: " + paymentId);
         }

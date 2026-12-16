@@ -5,6 +5,6 @@ import com.sathish.ecommerce.multivendor.modal.PaymentOrder;
 
 public interface PaymentOrderRepository extends JpaRepository<PaymentOrder, Long> {
 
-    PaymentOrder findByPaymentLinkId(String paymentId);
+    PaymentOrder findByPaymentLinkId(String paymentLinkedId);
 
 }

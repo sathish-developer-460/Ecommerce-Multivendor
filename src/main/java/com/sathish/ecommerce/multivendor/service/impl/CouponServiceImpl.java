@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.stereotype.Service;
 
 import com.sathish.ecommerce.multivendor.service.CouponService;
 import com.sathish.ecommerce.multivendor.modal.Cart;
@@ -13,6 +14,7 @@ import com.sathish.ecommerce.multivendor.repository.CartRepository;
 import com.sathish.ecommerce.multivendor.repository.CouponRepository;
 import com.sathish.ecommerce.multivendor.repository.UserRepository;
 
+@Service
 public class CouponServiceImpl implements CouponService {
 
     private final CouponRepository couponRepository;
@@ -85,9 +87,9 @@ public class CouponServiceImpl implements CouponService {
     }
 
     @PreAuthorize("hasRole('ADMIN')")
-    public void deleteCoupon(Long id) throws Exception{
+    public void deleteCoupon(Long id) throws Exception {
         findCouponById(id);
-            couponRepository.deleteById(id);
+        couponRepository.deleteById(id);
     }
 
     @Override
