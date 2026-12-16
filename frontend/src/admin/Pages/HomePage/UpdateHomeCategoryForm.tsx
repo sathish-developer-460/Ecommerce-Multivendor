@@ -12,7 +12,13 @@ import {
   Box,
   FormHelperText,
 } from "@mui/material";
-import { mainCategory } from "../../../data/category/mainCategory";
+const mainCategory = [
+  { categoryId: "men", name: "Men" },
+  { categoryId: "women", name: "Women" },
+  { categoryId: "home_furniture", name: "Home & Furniture" },
+  { categoryId: "beauty", name: "Beauty" },
+  { categoryId: "electronics", name: "Electronics" },
+];
 import { menLevelTwo } from "../../../data/category/level two/menLevelTwo";
 import { womenLevelTwo } from "../../../data/category/level two/womenLevelTwo";
 import { menLevelThree } from "../../../data/category/level three/menLevelThree";
@@ -21,8 +27,8 @@ import { furnitureLevelThree } from "../../../data/category/level three/furnitur
 import { electronicsLevelThree } from "../../../data/category/level three/electronicsLevelThree";
 import { furnitureLevelTwo } from "../../../data/category/level two/furnitureLevleTwo";
 import { electronicsLevelTwo } from "../../../data/category/level two/electronicsLavelTwo";
-import { useAppDispatch } from "../../../Redux Toolkit/Store";
-import { updateHomeCategory } from "../../../Redux Toolkit/Admin/AdminSlice";
+import { useAppDispatch } from "../../../ReduxToolkit/Store";
+import { updateHomeCategory } from "../../../ReduxToolkit/Admin/AdminSlice";
 import type { HomeCategory } from "../../../types/homeDataTypes";
 
 // Define validation schema using Yup

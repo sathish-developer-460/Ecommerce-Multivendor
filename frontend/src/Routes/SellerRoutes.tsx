@@ -4,13 +4,14 @@ import Products from "../customer/pages/Products/Products"
 import { Inventory } from "@mui/icons-material"
 import Profile from "../customer/pages/Account/Profile"
 import AddProduct from "../seller/pages/Products/AddProductForm"
-import Transaction from "../seller/pages/Payment/Transaction"
+import Transaction from "../seller/pages/Payment/Transactions"
 import Payment from "../seller/pages/Payment/Payment"
+import Orders from "../seller/pages/Orders/Orders"
 const SellerRoutes = () => {
     return (
         <div>
             <Routes>
-                <Route path="/" element={<HomePage />} />
+                <Route path="/" element={<SellerDashboard />} />
                 <Route path="/products" element={<Products />} />
                 <Route path="/add-product" element={<AddProduct />} />
                 <Route path="/orders" element={<Orders />} />
