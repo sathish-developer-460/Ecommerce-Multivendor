@@ -1,4 +1,4 @@
-import type { Seller } from "./sellerTypes";
+import type { Seller } from "./SellerTypes";
 
 export interface Category {
     id?: number; // Optional since id is auto-generated
