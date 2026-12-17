@@ -76,7 +76,8 @@ const validationSchema = Yup.object({
 const AddProductForm = () => {
     const [uploadImage, setUploadingImage] = useState(false);
     const dispatch = useAppDispatch();
-    const { sellers, sellerProduct } = useAppSelector(store => store);
+const sellers = useAppSelector(store => store.sellers);
+const sellerProduct = useAppSelector(store => store.sellerProduct);
 
     const [snackbarOpen, setOpenSnackbar] = useState(false);
 

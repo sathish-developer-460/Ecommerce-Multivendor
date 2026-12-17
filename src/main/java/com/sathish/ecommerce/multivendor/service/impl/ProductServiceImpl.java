@@ -108,58 +108,79 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public Page<Product> getAllProducts(String category, String brand, String colors, String sizes,
-            Integer minPrice, Integer maxPrice, Integer minDiscount, String sort, String stock,
+    public Page<Product> getAllProducts(
+            String category,
+            String brand,
+            String colors,
+            String sizes,
+            Integer minPrice,
+            Integer maxPrice,
+            Integer minDiscount,
+            String sort,
+            String stock,
             Integer pageNumber) {
+
         Specification<Product> spec = (root, query, criteriaBuilder) -> {
-            List<Predicate> Predicates = new ArrayList<>();
-            if (category != null) {
+
+            List<Predicate> predicates = new ArrayList<>();
+
+            if (category != null && !category.isBlank()) {
                 Join<Product, Category> categoryJoin = root.join("category");
-                Predicates.add(criteriaBuilder.equal(categoryJoin.get("categoryId"), category));
+                predicates.add(
+                        criteriaBuilder.equal(
+                                categoryJoin.get("categoryId"), category));
             }
-            if (brand != null && !brand.isEmpty()) {
-                Predicates.add(criteriaBuilder.equal(root.get("brand"), brand));
-            }
-            if (colors != null && !colors.isEmpty()) {
-                Predicates.add(criteriaBuilder.equal(root.get("color"), colors));
-            }
-            // Filter by size (single value)
-            if (sizes != null && !sizes.isEmpty()) {
-                Predicates.add(criteriaBuilder.equal(root.get("size"), sizes));
 
+            // Product currently has no brand property.
+            // Add brand filtering only after implementing the field.
+
+            if (colors != null && !colors.isBlank()) {
+                predicates.add(
+                        criteriaBuilder.equal(root.get("color"), colors));
             }
+
+            if (sizes != null && !sizes.isBlank()) {
+                predicates.add(
+                        criteriaBuilder.equal(root.get("sizes"), sizes));
+            }
+
             if (minPrice != null) {
-                Predicates.add(criteriaBuilder.greaterThanOrEqualTo(root.get("sellingPrice"), minPrice));
+                predicates.add(
+                        criteriaBuilder.greaterThanOrEqualTo(
+                                root.get("sellingPrice"), minPrice));
             }
-            if (maxPrice != null) {
-                Predicates.add(criteriaBuilder.lessThanOrEqualTo(root.get("sellingPrice"), maxPrice));
-            }
-            // min discount 20 %
-            if (minDiscount != null) {
-                Predicates.add(criteriaBuilder.greaterThanOrEqualTo(root.get("discountPercentage"), minDiscount));
-            }
-            if (stock != null) {
-                Predicates.add(criteriaBuilder.equal(root.get("stock"), stock));
-            }
-            return criteriaBuilder.and(Predicates.toArray(new Predicate[0]));
 
+            if (maxPrice != null) {
+                predicates.add(
+                        criteriaBuilder.lessThanOrEqualTo(
+                                root.get("sellingPrice"), maxPrice));
+            }
+
+            if (minDiscount != null) {
+                predicates.add(
+                        criteriaBuilder.greaterThanOrEqualTo(
+                                root.get("discountPercent"), minDiscount));
+            }
+
+            return criteriaBuilder.and(
+                    predicates.toArray(new Predicate[0]));
         };
 
-        // Pagenation
         Pageable pageable;
-        if (sort != null && !sort.isEmpty()) {
-            pageable = switch (sort) {
-                // pageSize:10
-                case "price_low" -> PageRequest.of(pageNumber != null ? pageNumber : 0, 10,
-                        Sort.by("sellingPrice").ascending());
-                case "price_high" -> PageRequest.of(pageNumber != null ? pageNumber : 0, 10,
-                        Sort.by("sellingPrice").descending());
-                default -> PageRequest.of(pageNumber != null ? pageNumber : 0, 10,
-                        Sort.unsorted());
 
-            };
+        int currentPage = pageNumber != null && pageNumber >= 0
+                ? pageNumber
+                : 0;
+
+        if ("price_low".equals(sort)) {
+            pageable = PageRequest.of(
+                    currentPage, 10, Sort.by("sellingPrice").ascending());
+        } else if ("price_high".equals(sort)) {
+            pageable = PageRequest.of(
+                    currentPage, 10, Sort.by("sellingPrice").descending());
         } else {
-            pageable = PageRequest.of(pageNumber != null ? pageNumber : 0, 10, Sort.unsorted());
+            pageable = PageRequest.of(
+                    currentPage, 10, Sort.unsorted());
         }
 
         return productRepository.findAll(spec, pageable);

@@ -1,7 +1,10 @@
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
+
 import React, { useEffect, useState } from "react";
 import ProductCard from "./ProductCard/ProductCard";
 import FilterSection from "./FilterSection";
+
 import {
     Box,
     Divider,
@@ -18,85 +21,125 @@ import {
 
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import { useParams, useSearchParams } from "react-router-dom";
-import { useAppDispatch, useAppSelector } from "../../../ReduxToolkit/Store";
+
+import {
+    useAppDispatch,
+    useAppSelector,
+} from "../../../ReduxToolkit/Store";
+
 import { getAllProducts } from "../../../ReduxToolkit/Customer/ProductSlice";
 
-
-
 const Products = () => {
+
     const [sort, setSort] = React.useState("");
+
     const theme = useTheme();
     const isLarge = useMediaQuery(theme.breakpoints.up("lg"));
-    const [showFilter, setShowFilter] = useState(false);
-    const { categoryId } = useParams();
-    const dispatch = useAppDispatch();
-    const { products } = useAppSelector((store) => store);
-    const [searchParams] = useSearchParams();
-    const [page, setPage] = useState(1)
 
+    const [showFilter, setShowFilter] = useState(false);
+
+    const { categoryId } = useParams();
+
+    const dispatch = useAppDispatch();
+
+    // Select only the products Redux slice
+    const products = useAppSelector((state) => state.products);
+
+    const [searchParams] = useSearchParams();
+
+    const [page, setPage] = useState(1);
 
     const handleSortProduct = (event: SelectChangeEvent) => {
         setSort(event.target.value as string);
+        setPage(1);
     };
 
     const handleShowFilter = () => {
         setShowFilter((prev) => !prev);
-        console.log("showFilter   ", showFilter);
     };
 
-    const handlePageChange = (value: any) => {
-        setPage(value)
-        console.log("page nummmberr ", value);
+    const handlePageChange = (value: number) => {
+        setPage(value);
+        console.log("page number:", value);
     };
 
     useEffect(() => {
-        const [minPrice, maxPrice] = searchParams.get("price")?.split("-") || [];
+
+        const [minPrice, maxPrice] =
+            searchParams.get("price")?.split("-") || [];
+
         const newFilters = {
             brand: searchParams.get("brand") || "",
             color: searchParams.get("color") || "",
+
             minPrice: minPrice ? Number(minPrice) : undefined,
+
             maxPrice: maxPrice ? Number(maxPrice) : undefined,
+
             pageNumber: page - 1,
+
             minDiscount: searchParams.get("discount")
                 ? Number(searchParams.get("discount"))
                 : undefined,
         };
 
-        dispatch(getAllProducts({ category: categoryId, sort, ...newFilters }));
-    }, [searchParams, categoryId, sort, page]);
+        dispatch(
+            getAllProducts({
+                category: categoryId,
+                sort,
+                ...newFilters,
+            })
+        );
 
+    }, [dispatch, searchParams, categoryId, sort, page]);
 
-    // console.log(" store ", products)
     return (
-        <div className="-z-10 mt-10">
-            <div className="">
 
+        <div className="-z-10 mt-10">
+
+            <div>
                 <h1 className="text-3xl text-center font-bold text-gray-700 pb-5 px-9 uppercase space-x-2">
+
                     {categoryId?.split("_").map((item) => (
-                        <span>{item}</span>
+                        <span key={item}>{item}</span>
                     ))}
+
                 </h1>
             </div>
+
             <div className="lg:flex">
-                <section className="hidden lg:block  w-[20%] ">
+
+                <section className="hidden lg:block w-[20%]">
                     <FilterSection />
                 </section>
+
                 <div className="w-full lg:w-[80%] space-y-5">
+
                     <div className="flex justify-between items-center px-9 h-[40px]">
+
                         <div className="relative w-[50%]">
+
                             {!isLarge && (
                                 <IconButton onClick={handleShowFilter}>
                                     <FilterAltIcon />
                                 </IconButton>
                             )}
+
                             {showFilter && !isLarge && (
-                                <Box sx={{ zIndex: 3 }} className="absolute top-[60px]">
+                                <Box
+                                    sx={{ zIndex: 3 }}
+                                    className="absolute top-[60px]"
+                                >
                                     <FilterSection />
                                 </Box>
                             )}
+
                         </div>
+
                         <FormControl size="small" sx={{ width: "200px" }}>
+
                             <InputLabel id="sort">Sort</InputLabel>
+
                             <Select
                                 labelId="sort"
                                 id="sort"
@@ -104,50 +147,82 @@ const Products = () => {
                                 label="Sort"
                                 onChange={handleSortProduct}
                             >
-                                <MenuItem value={"price_low"}>Price : Low - High</MenuItem>
-                                <MenuItem value={"price_high"}>Price : High - Low</MenuItem>
+                                <MenuItem value="price_low">
+                                    Price : Low - High
+                                </MenuItem>
+
+                                <MenuItem value="price_high">
+                                    Price : High - Low
+                                </MenuItem>
+
                             </Select>
+
                         </FormControl>
+
                     </div>
+
                     <Divider />
 
                     {products.products?.length > 0 ? (
-                        <section className="grid sm:grid-cols-2   md:grid-cols-3 lg:grid-cols-4 gap-y-5 px-5 justify-center">
-                            {products.products.map((item: any, index: number) => (
-                                <div key={index * 9} className="">
+
+                        <section className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-y-5 px-5 justify-center">
+
+                            {products.products.map((item: any) => (
+
+                                <div key={item.id} className="">
+
                                     <ProductCard item={item} />
+
                                 </div>
+
                             ))}
+
                         </section>
+
                     ) : (
+
                         <section className="items-center flex flex-col gap-5 justify-center h-[67vh] border">
+
                             <img
                                 className="w-80"
                                 src="https://cdn.pixabay.com/photo/2022/05/28/10/45/oops-7227010_960_720.png"
-                                alt=""
+                                alt="No products found"
                             />
+
                             <h1 className="font-bold text-xl text-center flex items-center gap-2">
-                                Product Not Found For{" "}
-                                <p className="text-primary-color flex gap-2 uppercase">
-                                    {" "}
+
+                                Product Not Found For
+
+                                <span className="text-primary-color flex gap-2 uppercase">
+
                                     {categoryId?.split("_").map((item) => (
-                                        <span>{item}</span>
-                                    ))}{" "}
-                                </p>{" "}
+                                        <span key={item}>{item}</span>
+                                    ))}
+
+                                </span>
+
                             </h1>
+
                         </section>
+
                     )}
+
                     <div className="flex justify-center pt-10">
+
                         <Pagination
                             page={page}
                             onChange={(e, value) => handlePageChange(value)}
                             color="primary"
-                            count={products?.totalPages}
+                            count={products?.totalPages || 0}
                             shape="rounded"
                         />
+
                     </div>
+
                 </div>
+
             </div>
+
         </div>
     );
 };
