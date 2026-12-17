@@ -76,7 +76,7 @@ interface DrawerListProps {
     toggleDrawer?: any;
 }
 
-const SellerDrawerList = ({ toggle                                                                                                    Drawer }: DrawerListProps) => {
+const SellerDrawerList = ({ toggleDrawer }: { toggleDrawer: () => void }) => {
     return <DrawerList menu={menu} menu2={menu2} toggleDrawer={toggleDrawer} />;
 };
 

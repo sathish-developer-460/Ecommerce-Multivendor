@@ -1,6 +1,6 @@
 import React from "react";
-import from "./ShopByCategory.css"
-import { ShopByCategoryCard } from "../../index"
+import "./ShopByCategory.css"
+
 const ShopByCategoryCard = () => {
     return (
         <div className="flex gap-3 flex-col justify-center items-center group cursor-pointer">

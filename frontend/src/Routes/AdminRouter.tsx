@@ -4,7 +4,8 @@ import SellersTable from "../admin/Pages/Sellers/SellersTable"
 import Coupon from "../admin/Pages/Coupon/Coupon";
 import AddNewCouponForm from "../admin/Pages/Coupon/CreateCouponForm";
 import GridTable from "../admin/Pages/HomePage/GridTable"
-import ShopByCategory from "../customer/pages/Home/ShopByCategory/ShopByCategory";
+import ElectronicsTable from "../admin/Pages/HomePage/ElectronicTable";
+import ShopByCategoryTable from "../admin/Pages/HomePage/ShopByCategoryTable";
 import { Deals } from "../customer/pages";
 const AdminRoutes=()=>{
     return (

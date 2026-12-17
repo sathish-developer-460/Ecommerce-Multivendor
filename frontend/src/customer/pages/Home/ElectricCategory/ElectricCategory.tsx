@@ -1,5 +1,5 @@
 import React from "react";
-import ElectronicCategoryCard from "./ElectronicCategoryCard";
+import ElectronicCategoryCard from "./ElectricCategoryCard";
 import { useMediaQuery } from "@mui/material";
 import { useAppSelector } from "../../../../ReduxToolkit/Store";
 const electronics = [
