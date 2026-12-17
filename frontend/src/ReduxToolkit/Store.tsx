@@ -1,9 +1,15 @@
+
 import {
   configureStore,
   combineReducers,
 } from "@reduxjs/toolkit";
-import { useDispatch, useSelector, type TypedUseSelectorHook } from "react-redux";
-import {thunk} from "redux-thunk";
+
+import {
+  useDispatch,
+  useSelector,
+  type TypedUseSelectorHook,
+} from "react-redux";
+
 // Customer slices
 import sellerSlice from "./Seller/sellerSlice";
 import sellerAuthenticationSlice from "./Seller/sellerAuthenticationSlice";
@@ -27,7 +33,7 @@ import DealSlice from "./Admin/DealSlice";
 import AdminSlice from "./Admin/AdminSlice";
 
 const rootReducer = combineReducers({
-  // customer
+  // Customer
   auth: AuthSlice,
   user: UserSlice,
   products: ProductSlice,
@@ -39,7 +45,7 @@ const rootReducer = combineReducers({
   aiChatBot: AiChatBotSlice,
   homePage: CustomerSlice,
 
-  // seller
+  // Seller
   sellers: sellerSlice,
   sellerAuth: sellerAuthenticationSlice,
   sellerProduct: sellerProductSlice,
@@ -48,24 +54,22 @@ const rootReducer = combineReducers({
   transaction: transactionSlice,
   revenueChart: revenueChartSlice,
 
-  // admin
+  // Admin
   adminCoupon: AdminCouponSlice,
   adminDeals: DealSlice,
   admin: AdminSlice,
-  deal:DealSlice
+  deal: DealSlice,
 });
 
 const store = configureStore({
   reducer: rootReducer,
-  // No need to define middleware unless you're adding custom ones
-
-  middleware : (getDefaultMiddleware)=> getDefaultMiddleware().concat(thunk)
 });
 
 export type AppDispatch = typeof store.dispatch;
 export type RootState = ReturnType<typeof rootReducer>;
 
 export const useAppDispatch = () => useDispatch<AppDispatch>();
+
 export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector;
 
 export default store;

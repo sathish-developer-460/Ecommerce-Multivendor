@@ -15,7 +15,7 @@ import DealSlider from './Deals/Deals'
 
 const Home = () => {
     const [showChatBot, setShowChatBot] = useState(false)
-    const { homePage } = useAppSelector(store => store)
+    const  homePage  = useAppSelector(store => store.homePage)
     const navigate = useNavigate();
 
     const handleShowChatBot = () => {
@@ -47,7 +47,7 @@ const Home = () => {
                     <HomeCategory />
                 </section>}
                 <section className='lg:px-20 relative h-[200px] lg:h-[450px] object-cover'>
-                    <img className='w-full h-full' src={"/seller_banner_image.jpg"} alt="" />
+                    <img className='w-full h-full' src={"/images/seller_banner_image.jpg"} alt="Seller banner" />
                     <div className='absolute top-1/2 left-4 lg:left-[15rem] transform  -translate-y-1/2 font-semibold lg:text-4xl space-y-3 '>
                         <h1 className=''>
                             Sell Your Product

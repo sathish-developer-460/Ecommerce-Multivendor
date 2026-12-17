@@ -10,7 +10,7 @@ import { Route, Routes, useNavigate } from 'react-router-dom';
 
 import SellerDashboard from './seller/pages/SellerDashbard/SellerDashboard';
 import AdminDashboard from './admin/Pages/Dashboard/Dashboard';
-import CustomerRoutes from './routes/CustomerRoutes';
+import CustomerRoutes from './Routes/CustomerRoutes';
 import SellerAccountVerification from './seller/pages/SellerAccountVerification';
 import SellerAccountVerified from './seller/pages/SellerAccountVerified';
 import { useAppDispatch, useAppSelector } from './ReduxToolkit/Store';
