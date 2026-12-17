@@ -1,7 +1,7 @@
 import * as React from "react";
 
 import MailIcon from "@mui/icons-material/Mail";
-import DrawerList from "../../../admin seller/components/drawerList/DrawerList";
+import DrawerList from "../../../components/DrawerList";
 import { AccountBox } from "@mui/icons-material";
 import LogoutIcon from '@mui/icons-material/Logout';
 import DashboardIcon from '@mui/icons-material/Dashboard';

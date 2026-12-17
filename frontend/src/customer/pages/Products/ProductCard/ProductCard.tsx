@@ -11,7 +11,7 @@ import {
 } from "../../../../ReduxToolkit/Store";
 import { addProductToWishlist } from "../../../../ReduxToolkit/Customer/WishlistSlice";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
-import { isWishlisted } from "../../../../util/isWishlisted";
+import { isWishlisted } from "../../../../Util/isWishlisted";
 import ModeCommentIcon from '@mui/icons-material/ModeComment';
 import ChatBot from "../../ChatBot/ChatBot";
 

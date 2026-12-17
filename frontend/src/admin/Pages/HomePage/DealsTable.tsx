@@ -63,8 +63,8 @@ const DealsTable = () => {
           <TableHead>
             <TableRow>
               <StyledTableCell>No</StyledTableCell>
-              <StyledTableCell>Image</StyledTableCell>
-              <StyledTableCell >Category</StyledTableCell>
+              <StyledTableCell>image</StyledTableCell>
+              <StyledTableCell >category</StyledTableCell>
               <StyledTableCell >Discount</StyledTableCell>
               <StyledTableCell align="right">Edit</StyledTableCell>
               <StyledTableCell align="right">Delete</StyledTableCell>

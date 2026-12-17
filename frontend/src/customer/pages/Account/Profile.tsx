@@ -1,7 +1,7 @@
 import { Alert, Divider, Snackbar } from '@mui/material'
 import React, { useEffect, useState } from 'react'
 import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import Order from './Order'
+import Order from './Orders'
 import UserDetails from './UserDetails'
 import SavedCards from './SavedCards'
 import OrderDetails from './OrderDetails'

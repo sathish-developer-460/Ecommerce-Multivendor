@@ -1,7 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 import { api } from "../../Config/Api";
-import type { Payouts } from "../../types/payoutsType";
+import type { Payouts } from "../../types/payoutType";
 import type { Transaction } from "../../types/Transaction";
 
 interface PayoutsState {

@@ -1,7 +1,7 @@
 import React from 'react'
 import { useAppSelector } from '../../../ReduxToolkit/Store'
 import AddressCard from '../Checkout/AddressCard'
-import UserAddressCard from './UserAddressCard'
+import UserAddressCard from './UserAddressCart'
 
 const Addresses = () => {
     const { user } = useAppSelector(store => store)

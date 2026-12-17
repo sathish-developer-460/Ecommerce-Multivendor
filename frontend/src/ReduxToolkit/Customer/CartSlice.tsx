@@ -4,7 +4,7 @@ import { api } from "../../Config/Api";
 import type { Cart, CartItem } from "../../types/cartTypes";
 import type { RootState } from "../Store";
 import { applyCoupon } from "./CouponSlice";
-import { sumCartItemMrpPrice, sumCartItemSellingPrice } from "../../util/cartCalculator";
+import { sumCartItemMrpPrice, sumCartItemSellingPrice } from "../../Util/cartCalculator";
 
 interface CartState {
   cart: Cart | null;

@@ -9,7 +9,7 @@ import Paper from '@mui/material/Paper';
 import { Button, IconButton, Menu, MenuItem, Select, styled } from '@mui/material';
 import { useAppDispatch, useAppSelector } from '../../../ReduxToolkit/Store';
 import type { Coupon } from '../../../types/couponTypes';
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
 import { deleteCoupon } from '../../../ReduxToolkit/Admin/AdminCouponSlice';
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({

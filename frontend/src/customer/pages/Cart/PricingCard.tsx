@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import {
     sumCartItemMrpPrice,
     sumCartItemSellingPrice,
-} from "../../../util/cartCalculator";
+} from "../../../Util/cartCalculator";
 import { useAppSelector } from "../../../ReduxToolkit/Store";
 
 const PricingCard = ({ showBuyButton, SubmitButton }: any) => {

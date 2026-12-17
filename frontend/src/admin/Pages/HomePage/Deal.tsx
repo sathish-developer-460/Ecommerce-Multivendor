@@ -16,7 +16,7 @@ const Deal = () => {
     }
     return (
         <div>
-            <div className=''> 
+            <div className=''>
 
                 <div className='flex gap-4'>
                     {tab.map((item) => <Button onClick={() => handleActiveTab(item)} variant={activeTab === item.name ? "contained" : "outlined"}>{item.name}</Button>)}

@@ -3,7 +3,7 @@ import FavoriteIcon from '@mui/icons-material/Favorite';
 import { teal } from '@mui/material/colors';
 import { IconButton } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
-import type { Product } from '../../../../types/productTypes';
+import type { Product } from '../../../types/productTypes';
 
 const SimilarProductCard = ({ product }: any) => {
     const [currentImage, setCurrentImage] = useState(0);

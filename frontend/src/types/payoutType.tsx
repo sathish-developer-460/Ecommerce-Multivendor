@@ -1,4 +1,4 @@
-// types/payoutsTypes.ts
+// types/payoutTypes.ts
 
 import type { Order } from "./orderTypes";
 import type { Seller } from "./sellerTypes";

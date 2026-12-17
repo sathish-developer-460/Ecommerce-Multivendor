@@ -20,7 +20,7 @@ const ProductReviewCard = ({ item }: ProductReviewCardProps) => {
   };
   return (
     <div className="flex justify-between">
-      <Grid container spacing={2} gap={3}>
+      <Grid container spacing={2}>
         <Grid size={1}>
           <Box>
             <Avatar

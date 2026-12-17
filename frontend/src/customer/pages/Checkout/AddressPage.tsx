@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import PricingCard from '../Cart/PricingCard'
 import { Box, Button, FormControlLabel, Modal, Radio, RadioGroup } from '@mui/material'
 import { useNavigate } from 'react-router-dom'
-import AddressForm from './AddresssForm'
+import AddressForm from './AddressForm'
 import AddressCard from './AddressCard'
 import AddIcon from '@mui/icons-material/Add';
 import { createOrder } from '../../../ReduxToolkit/Customer/OrderSlice'

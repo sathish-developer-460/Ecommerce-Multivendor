@@ -21,9 +21,7 @@ const RatingCard = ({totalReview}:any) => {
             <Box>
                 <Grid
                     container
-                    justifyContent="center"
-                    alignItems="center"
-                    gap={2}
+                    sx={{ justifyContent: "center", alignItems: "center", gap: 2 }}
                 >
                     <Grid size={2}>
                         <p className="p-0">Excellent</p>
@@ -45,9 +43,7 @@ const RatingCard = ({totalReview}:any) => {
             <Box>
                 <Grid
                     container
-                    justifyContent="center"
-                    alignItems="center"
-                    gap={2}
+                    sx={{ justifyContent: "center", alignItems: "center", gap: 2 }}
                 >
                     <Grid size={2}>
                         <p className="p-0">Very Good</p>
@@ -69,9 +65,7 @@ const RatingCard = ({totalReview}:any) => {
             <Box>
                 <Grid
                     container
-                    justifyContent="center"
-                    alignItems="center"
-                    gap={2}
+                    sx={{ justifyContent: "center", alignItems: "center", gap: 2 }}
                 >
                     <Grid size={2}>
                         <p className="p-0">Good</p>
@@ -93,9 +87,7 @@ const RatingCard = ({totalReview}:any) => {
             <Box>
                 <Grid
                     container
-                    justifyContent="center"
-                    alignItems="center"
-                    gap={2}
+                    sx={{ justifyContent: "center", alignItems: "center", gap: 2 }}
                 >
                     <Grid size={2}>
                         <p className="p-0">Avarage</p>
@@ -124,9 +116,7 @@ const RatingCard = ({totalReview}:any) => {
             <Box>
                 <Grid
                     container
-                    justifyContent="center"
-                    alignItems="center"
-                    gap={2}
+                    sx={{ justifyContent: "center", alignItems: "center", gap: 2 }}
                 >
                     <Grid size={2}>
                         <p className="p-0">Poor</p>

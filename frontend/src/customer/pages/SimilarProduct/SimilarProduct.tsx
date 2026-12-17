@@ -1,6 +1,6 @@
 
 import SimilarProductCard from './SimilarProductCard'
-import { useAppSelector } from '../../../../ReduxToolkit/Store'
+import { useAppSelector } from '../../../ReduxToolkit/Store'
 
 const SmilarProduct = () => {
     const { products } = useAppSelector((store) => store);

@@ -96,15 +96,10 @@ const CouponForm: React.FC = () => {
 
   return (
     <div className="max-w-3xl">
-      <h1 className="text-2xl font-bold text-primary-color pb-5 text-center">Create New Coupon</h1>
       <LocalizationProvider dateAdapter={AdapterDayjs}>
         <Box component="form" onSubmit={formik.handleSubmit} sx={{ mt: 3 }}>
           <Grid container spacing={2}>
-            <Grid
-              size={{
-                xs: 12,
-                sm: 6
-              }}>
+            <Grid size={{xs:12,  sm:6}}>
               <TextField
                 fullWidth
                 id="code"
@@ -118,11 +113,7 @@ const CouponForm: React.FC = () => {
                 margin="normal"
               />
             </Grid>
-            <Grid
-              size={{
-                xs: 12,
-                sm: 6
-              }}>
+            <Grid size={{xs:12,  sm:6}}>
               <TextField
                 fullWidth
                 id="discountPercentage"
@@ -143,11 +134,7 @@ const CouponForm: React.FC = () => {
                 margin="normal"
               />
             </Grid>
-            <Grid
-              size={{
-                xs: 12,
-                sm: 6
-              }}>
+            <Grid size={{xs:12,  sm:6}}>
               <DatePicker
                 sx={{ width: "100%" }}
                 label="Validity Start Date"
@@ -157,11 +144,7 @@ const CouponForm: React.FC = () => {
                 }
               />
             </Grid>
-            <Grid
-              size={{
-                xs: 12,
-                sm: 6
-              }}>
+            <Grid size={{xs:12,  sm:6}}>
               <DatePicker
                 sx={{ width: "100%" }}
                 label="Validity End Date"
@@ -233,4 +216,4 @@ const CouponForm: React.FC = () => {
   );
 };
 
-export default CouponForm; 
+export default CouponForm;

@@ -4,7 +4,7 @@ import Products from "../customer/pages/Products/Products"
 import { Inventory } from "@mui/icons-material"
 import Profile from "../customer/pages/Account/Profile"
 import AddProduct from "../seller/pages/Products/AddProductForm"
-import Transaction from "../seller/pages/Transaction/Transaction"
+import Transaction from "../seller/pages/Payment/TransactionTable"
 import Payment from "../seller/pages/Payment/Payment"
 import Orders from "../seller/pages/Orders/Orders"
 const SellerRoutes = () => {
