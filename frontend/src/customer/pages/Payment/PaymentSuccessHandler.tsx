@@ -1,7 +1,7 @@
 import { Backdrop, Button, CircularProgress } from "@mui/material";
 import React, { useEffect } from "react";
-import store, { useAppDispatch, useAppSelector } from "../../../Redux Toolkit/Store";
-import { paymentSuccess } from "../../../Redux Toolkit/Customer/OrderSlice";
+import store, { useAppDispatch, useAppSelector } from "../../../ReduxToolkit/Store";
+import { paymentSuccess } from "../../../ReduxToolkit/Customer/OrderSlice";
 import { useLocation, useNavigate } from "react-router-dom";
 
 const PaymentSuccessHandler = () => {

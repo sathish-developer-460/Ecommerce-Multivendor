@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import OrderItemCard from './OrderItemCard'
-import { useAppDispatch, useAppSelector } from '../../../Redux Toolkit/Store';
-import { fetchUserOrderHistory } from '../../../Redux Toolkit/Customer/OrderSlice';
+import { useAppDispatch, useAppSelector } from '../../../ReduxToolkit/Store';
+import { fetchUserOrderHistory } from '../../../ReduxToolkit/Customer/OrderSlice';
 import { Button } from '@mui/material';
 
 const Orders = () => {

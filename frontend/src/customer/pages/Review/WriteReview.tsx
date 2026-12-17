@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
-import { useAppDispatch, useAppSelector } from '../../../Redux Toolkit/Store';
+import { useAppDispatch, useAppSelector } from '../../../ReduxToolkit/Store';
 import { useParams } from 'react-router-dom';
-import { fetchProductById } from '../../../Redux Toolkit/Customer/ProductSlice';
+import { fetchProductById } from '../../../ReduxToolkit/Customer/ProductSlice';
 import { Box, Grid, LinearProgress, Rating } from '@mui/material';
 import ProductReviewCard from './ProductReviewCard';
 import ReviewForm from './ReviewForm';

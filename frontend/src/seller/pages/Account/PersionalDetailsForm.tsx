@@ -3,8 +3,8 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import { TextField, Button } from "@mui/material";
 import type { UpdateDetailsFormProps } from "./BussinessDetailsForm";
-import { useAppDispatch, useAppSelector } from "../../../Redux Toolkit/Store";
-import { updateSeller } from "../../../Redux Toolkit/Seller/sellerSlice";
+import { useAppDispatch, useAppSelector } from "../../../ReduxToolkit/Store";
+import { updateSeller } from "../../../ReduxToolkit/Seller/sellerSlice";
 
 const PersonalDetailsForm = ({ onClose }: UpdateDetailsFormProps) => {
     const { sellers } = useAppSelector(store => store)

@@ -8,7 +8,7 @@ import { Backdrop, Button, CircularProgress } from '@mui/material'
 import ChatBot from '../ChatBot/ChatBot'
 import { useNavigate } from 'react-router-dom'
 import StorefrontIcon from '@mui/icons-material/Storefront';
-import { useAppSelector } from '../../../Redux Toolkit/Store'
+import { useAppSelector } from '../../../ReduxToolkit/Store'
 import DealSlider from './Deals/Deals'
 
 

@@ -4,10 +4,10 @@ import { teal } from '@mui/material/colors';
 import { Button, IconButton } from '@mui/material';
 import { useNavigate, useParams } from 'react-router-dom';
 import type { Product } from '../../../types/productTypes';
-import { useAppDispatch } from '../../../Redux Toolkit/Store';
+import { useAppDispatch } from '../../../ReduxToolkit/Store';
 import CloseIcon from '@mui/icons-material/Close';
 import CancelIcon from '@mui/icons-material/Cancel';
-import { addProductToWishlist } from '../../../Redux Toolkit/Customer/WishlistSlice';
+import { addProductToWishlist } from '../../../ReduxToolkit/Customer/WishlistSlice';
 
 interface ProductCardProps {
     item: Product;

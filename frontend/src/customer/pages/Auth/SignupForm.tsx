@@ -3,9 +3,9 @@ import { Button, CircularProgress, TextField } from '@mui/material'
 import React, { useEffect, useState } from 'react'
 import OTPInput from '../../components/OtpFild/OTPInput'
 import {  useFormik } from 'formik';
-import { useAppDispatch, useAppSelector } from '../../../Redux Toolkit/Store';
+import { useAppDispatch, useAppSelector } from '../../../ReduxToolkit/Store';
 import { useNavigate } from 'react-router-dom';
-import { sendLoginSignupOtp, signup } from '../../../Redux Toolkit/Customer/AuthSlice';
+import { sendLoginSignupOtp, signup } from '../../../ReduxToolkit/Customer/AuthSlice';
 
 const SignupForm = () => {
 

@@ -18,20 +18,20 @@ import {
 import AddPhotoAlternateIcon from "@mui/icons-material/AddPhotoAlternate";
 import CloseIcon from "@mui/icons-material/Close";
 // import { mainCategory } from "../../../data/category/mainCategory";
-import { menLevelTwo } from "../../../data/category/level two/menLevelTwo";
-import { womenLevelTwo } from "../../../data/category/level two/womenLevelTwo";
-import { menLevelThree } from "../../../data/category/level three/menLevelThree";
-import { womenLevelThree } from "../../../data/category/level three/womenLevelThree";
+import { menLevelTwo } from "../../../data/category/levelTwo/menLevelTwo";
+import { womenLevelTwo } from "../../../data/category/levelTwo/womenLevelTwo";
+import { menLevelThree } from "../../../data/category/levelThree/menLevelThree";
+import { womenLevelThree } from "../../../data/category/levelThree/womenLevelThree";
 import { colors } from "../../../data/Filter/color";
-import { useAppDispatch, useAppSelector } from "../../../Redux Toolkit/Store";
-import { updateProduct } from "../../../Redux Toolkit/Seller/sellerProductSlice";
-import { uploadToCloudinary } from "../../../util/uploadToCloudnary";
-import { electronicsLevelThree } from "../../../data/category/level three/electronicsLevelThree";
-import { electronicsLevelTwo } from "../../../data/category/level two/electronicsLavelTwo";
-import { furnitureLevelTwo } from "../../../data/category/level two/furnitureLevleTwo";
-import { furnitureLevelThree } from "../../../data/category/level three/furnitureLevelThree";
+import { useAppDispatch, useAppSelector } from "../../../ReduxToolkit/Store";
+import { updateProduct } from "../../../ReduxToolkit/Seller/sellerProductSlice";
+import { uploadToCloudinary } from "../../../Util/uploadToCloudinary";
+import { electronicsLevelThree } from "../../../data/category/levelThree/electronicsLevelThree";
+import { electronicsLevelTwo } from "../../../data/category/levelTwo/electronicsLavelTwo";
+import { furnitureLevelTwo } from "../../../data/category/levelTwo/furnitureLevelTwo";
+import { furnitureLevelThree } from "../../../data/category/levelThree/furnitureLevelThree";
 import { useParams } from "react-router-dom";
-import { fetchProductById } from "../../../Redux Toolkit/Customer/ProductSlice";
+import { fetchProductById } from "../../../ReduxToolkit/Customer/ProductSlice";
 import type { Seller } from "../../../types/sellerTypes";
 
 const categoryTwo: { [key: string]: any[] } = {
@@ -184,7 +184,7 @@ const UpdateProductForm = () => {
         <div>
             <form onSubmit={formik.handleSubmit} className="space-y-4 p-4">
                 <Grid container spacing={2}>
-                    <Grid className="flex flex-wrap gap-5" item xs={12}>
+                    <Grid className="flex flex-wrap gap-5" size={12}>
                         <input
                             type="file"
                             accept="image/*"
@@ -231,7 +231,11 @@ const UpdateProductForm = () => {
                             ))}
                         </div>
                     </Grid>
-                    <Grid item xs={12} sm={12}>
+                    <Grid
+                        size={{
+                            xs: 12,
+                            sm: 12
+                        }}>
                         <TextField
                             fullWidth
                             id="title"
@@ -244,7 +248,11 @@ const UpdateProductForm = () => {
                             required
                         />
                     </Grid>
-                    <Grid item xs={12} sm={12}>
+                    <Grid
+                        size={{
+                            xs: 12,
+                            sm: 12
+                        }}>
                         <TextField
                             multiline
                             rows={4}
@@ -261,7 +269,12 @@ const UpdateProductForm = () => {
                             required
                         />
                     </Grid>
-                    <Grid item xs={12} sm={6} lg={3}>
+                    <Grid
+                        size={{
+                            xs: 12,
+                            sm: 6,
+                            lg: 3
+                        }}>
                         <TextField
                             fullWidth
                             id="mrp_price"
@@ -275,7 +288,12 @@ const UpdateProductForm = () => {
                             required
                         />
                     </Grid>
-                    <Grid item xs={12} sm={6} lg={3}>
+                    <Grid
+                        size={{
+                            xs: 12,
+                            sm: 6,
+                            lg: 3
+                        }}>
                         <TextField
                             fullWidth
                             id="sellingPrice"
@@ -295,7 +313,12 @@ const UpdateProductForm = () => {
                         />
                     </Grid>
 
-                    <Grid item xs={12} sm={6} lg={3}>
+                    <Grid
+                        size={{
+                            xs: 12,
+                            sm: 6,
+                            lg: 3
+                        }}>
                         <FormControl
                             fullWidth
                             error={formik.touched.color && Boolean(formik.errors.color)}
@@ -326,7 +349,12 @@ const UpdateProductForm = () => {
                             )}
                         </FormControl>
                     </Grid>
-                    <Grid item xs={12} sm={6} lg={3}>
+                    <Grid
+                        size={{
+                            xs: 12,
+                            sm: 6,
+                            lg: 3
+                        }}>
                         <FormControl
                             fullWidth
                             error={formik.touched.sizes && Boolean(formik.errors.sizes)}
@@ -357,7 +385,7 @@ const UpdateProductForm = () => {
                     </Grid>
 
 
-                    <Grid item xs={12}>
+                    <Grid size={12}>
                         <Button
                             sx={{ p: "14px" }}
                             color="primary"
@@ -387,7 +415,6 @@ const UpdateProductForm = () => {
                 </Alert>
             </Snackbar>
         </div>
-
     );
 };
 

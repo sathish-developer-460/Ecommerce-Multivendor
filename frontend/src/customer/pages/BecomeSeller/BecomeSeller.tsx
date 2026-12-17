@@ -4,7 +4,7 @@ import BecomeSellerFormStep1 from "./BecomeSellerFormStep1";
 import BecomeSellerFormStep3 from "./BecomeSellerFormStep3";
 import BecomeSellerFormStep2 from "./BecomeSellerFormStep2";
 import BecomeSellerFormStep4 from "./BecomeSellerFormStep4";
-import { useAppDispatch, useAppSelector } from "../../../Redux Toolkit/Store";
+import { useAppDispatch, useAppSelector } from "../../../ReduxToolkit/Store";
 import SellerLoginForm from "./SellerLoginForm";
 import { useLocation } from "react-router-dom";
 import SellerAccountForm from "./SellerAccountForm";

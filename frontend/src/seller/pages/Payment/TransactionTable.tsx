@@ -6,10 +6,10 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
-import { useAppDispatch, useAppSelector } from '../../../Redux Toolkit/Store';
-import { fetchTransactionsBySeller } from '../../../Redux Toolkit/Seller/transactionSlice';
+import { useAppDispatch, useAppSelector } from '../../../ReduxToolkit/Store';
+import { fetchTransactionsBySeller } from '../../../ReduxToolkit/Seller/transactionSlice';
 import type { Transaction } from '../../../types/Transaction';
-import { redableDateTime } from '../../../util/redableDateTime';
+import { readableDateTime } from '../../../Util/readableDateTime';
 
 const orderStatusColor = {
     PENDING: { color: '#FFA500', label: 'PENDING' }, // Orange
@@ -44,8 +44,8 @@ export default function TransactionTable() {
                         {transaction.transactions.map((item: Transaction) => (
                             <TableRow key={item.id}>
                                 <TableCell align="left"><div className='space-y-1'>
-                                    <h1 className='font-medium'>{redableDateTime(item.date).split("at")[0]}</h1>
-                                    <h1 className='text-xs text-gray-600 font-semibold'>{redableDateTime(item.date).split("at")[1]}</h1>
+                                    <h1 className='font-medium'>{readableDateTime(item.date).split("at")[0]}</h1>
+                                    <h1 className='text-xs text-gray-600 font-semibold'>{readableDateTime(item.date).split("at")[1]}</h1>
                                 </div></TableCell>
                                 <TableCell component="th" scope="row">
                                     <div className='space-y-2'>

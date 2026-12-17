@@ -5,7 +5,7 @@ import {
     sumCartItemMrpPrice,
     sumCartItemSellingPrice,
 } from "../../../util/cartCalculator";
-import { useAppSelector } from "../../../Redux Toolkit/Store";
+import { useAppSelector } from "../../../ReduxToolkit/Store";
 
 const PricingCard = ({ showBuyButton, SubmitButton }: any) => {
     const navigate = useNavigate();

@@ -1,8 +1,8 @@
 import { Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material'
 import React from 'react'
-import { useAppDispatch, useAppSelector } from '../../../Redux Toolkit/Store';
+import { useAppDispatch, useAppSelector } from '../../../ReduxToolkit/Store';
 import type { Order, OrderItem } from '../../../types/orderTypes';
-import { fetchPayoutsBySeller } from '../../../Redux Toolkit/Seller/payoutSlice';
+import { fetchPayoutsBySeller } from '../../../ReduxToolkit/Seller/payoutSlice';
 
 const PayoutsTable = () => {
     const [page, setPage] = React.useState(0);

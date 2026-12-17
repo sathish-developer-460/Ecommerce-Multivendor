@@ -18,18 +18,18 @@ import {
 import AddPhotoAlternateIcon from "@mui/icons-material/AddPhotoAlternate";
 import CloseIcon from "@mui/icons-material/Close";
 import { mainCategory } from "../../../data/category/mainCategory";
-import { menLevelTwo } from "../../../data/category/level two/menLevelTwo";
-import { womenLevelTwo } from "../../../data/category/level two/womenLevelTwo";
-import { menLevelThree } from "../../../data/category/level three/menLevelThree";
-import { womenLevelThree } from "../../../data/category/level three/womenLevelThree";
+import { menLevelTwo } from "../../../data/category/levelTwo/menLevelTwo";
+import { womenLevelTwo } from "../../../data/category/levelTwo/womenLevelTwo";
+import { menLevelThree } from "../../../data/category/levelThree/menLevelThree";
+import { womenLevelThree } from "../../../data/category/levelThree/womenLevelThree";
 import { colors } from "../../../data/Filter/color";
-import { useAppDispatch, useAppSelector } from "../../../Redux Toolkit/Store";
-import { createProduct } from "../../../Redux Toolkit/Seller/sellerProductSlice";
-import { uploadToCloudinary } from "../../../util/uploadToCloudnary";
-import { electronicsLevelThree } from "../../../data/category/level three/electronicsLevelThree";
-import { electronicsLevelTwo } from "../../../data/category/level two/electronicsLavelTwo";
-import { furnitureLevelTwo } from "../../../data/category/level two/furnitureLevleTwo";
-import { furnitureLevelThree } from "../../../data/category/level three/furnitureLevelThree";
+import { useAppDispatch, useAppSelector } from "../../../ReduxToolkit/Store";
+import { createProduct } from "../../../ReduxToolkit/Seller/sellerProductSlice";
+import { uploadToCloudinary } from "../../../Util/uploadToCloudinary";
+import { electronicsLevelThree } from "../../../data/category/levelThree/electronicsLevelThree";
+import { electronicsLevelTwo } from "../../../data/category/levelTwo/electronicsLavelTwo";
+import { furnitureLevelTwo } from "../../../data/category/levelTwo/furnitureLevelTwo";
+import { furnitureLevelThree } from "../../../data/category/levelThree/furnitureLevelThree";
 
 const categoryTwo: { [key: string]: any[] } = {
     men: menLevelTwo,
@@ -137,7 +137,7 @@ const AddProductForm = () => {
         <div>
             <form onSubmit={formik.handleSubmit} className="space-y-4 p-4">
                 <Grid container spacing={2}>
-                    <Grid className="flex flex-wrap gap-5" item xs={12}>
+                    <Grid className="flex flex-wrap gap-5" size={12}>
                         <input
                             type="file"
                             accept="image/*"
@@ -184,7 +184,11 @@ const AddProductForm = () => {
                             ))}
                         </div>
                     </Grid>
-                    <Grid item xs={12} sm={12}>
+                    <Grid
+                        size={{
+                            xs: 12,
+                            sm: 12
+                        }}>
                         <TextField
                             fullWidth
                             id="title"
@@ -197,7 +201,11 @@ const AddProductForm = () => {
                             required
                         />
                     </Grid>
-                    <Grid item xs={12} sm={12}>
+                    <Grid
+                        size={{
+                            xs: 12,
+                            sm: 12
+                        }}>
                         <TextField
                             multiline
                             rows={4}
@@ -214,7 +222,12 @@ const AddProductForm = () => {
                             required
                         />
                     </Grid>
-                    <Grid item xs={12} sm={6} lg={3}>
+                    <Grid
+                        size={{
+                            xs: 12,
+                            sm: 6,
+                            lg: 3
+                        }}>
                         <TextField
                             fullWidth
                             id="mrp_price"
@@ -228,7 +241,12 @@ const AddProductForm = () => {
                             required
                         />
                     </Grid>
-                    <Grid item xs={12} sm={6} lg={3}>
+                    <Grid
+                        size={{
+                            xs: 12,
+                            sm: 6,
+                            lg: 3
+                        }}>
                         <TextField
                             fullWidth
                             id="sellingPrice"
@@ -248,7 +266,12 @@ const AddProductForm = () => {
                         />
                     </Grid>
 
-                    <Grid item xs={12} sm={6} lg={3}>
+                    <Grid
+                        size={{
+                            xs: 12,
+                            sm: 6,
+                            lg: 3
+                        }}>
                         <FormControl
                             fullWidth
                             error={formik.touched.color && Boolean(formik.errors.color)}
@@ -279,7 +302,12 @@ const AddProductForm = () => {
                             )}
                         </FormControl>
                     </Grid>
-                    <Grid item xs={12} sm={6} lg={3}>
+                    <Grid
+                        size={{
+                            xs: 12,
+                            sm: 6,
+                            lg: 3
+                        }}>
                         <FormControl
                             fullWidth
                             error={formik.touched.sizes && Boolean(formik.errors.sizes)}
@@ -308,7 +336,12 @@ const AddProductForm = () => {
                             )}
                         </FormControl>
                     </Grid>
-                    <Grid item xs={12} sm={6} lg={4}>
+                    <Grid
+                        size={{
+                            xs: 12,
+                            sm: 6,
+                            lg: 4
+                        }}>
                         <FormControl
                             fullWidth
                             error={formik.touched.category && Boolean(formik.errors.category)}
@@ -334,7 +367,12 @@ const AddProductForm = () => {
                         </FormControl>
                     </Grid>
 
-                    <Grid item xs={12} sm={6} lg={4}>
+                    <Grid
+                        size={{
+                            xs: 12,
+                            sm: 6,
+                            lg: 4
+                        }}>
                         <FormControl
                             fullWidth
                             error={formik.touched.category && Boolean(formik.errors.category)}
@@ -359,7 +397,12 @@ const AddProductForm = () => {
                             )}
                         </FormControl>
                     </Grid>
-                    <Grid item xs={12} sm={6} lg={4}>
+                    <Grid
+                        size={{
+                            xs: 12,
+                            sm: 6,
+                            lg: 4
+                        }}>
                         <FormControl
                             fullWidth
                             error={formik.touched.category && Boolean(formik.errors.category)}
@@ -390,7 +433,7 @@ const AddProductForm = () => {
                             )}
                         </FormControl>
                     </Grid>
-                    <Grid item xs={12}>
+                    <Grid size={12}>
                         <Button
                             sx={{ p: "14px" }}
                             color="primary"
@@ -420,7 +463,6 @@ const AddProductForm = () => {
                 </Alert>
             </Snackbar>
         </div>
-
     );
 };
 

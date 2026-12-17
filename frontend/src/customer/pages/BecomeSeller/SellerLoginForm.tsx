@@ -3,8 +3,8 @@ import { Button, CircularProgress, TextField } from '@mui/material'
 import { useEffect, useState } from 'react'
 import OTPInput from '../../components/OtpFild/OTPInput'
 
-import { useAppDispatch, useAppSelector } from '../../../Redux Toolkit/Store';
-import { sendLoginOtp, verifyLoginOtp } from '../../../Redux Toolkit/Seller/sellerAuthenticationSlice';
+import { useAppDispatch, useAppSelector } from '../../../ReduxToolkit/Store';
+import { sendLoginOtp, verifyLoginOtp } from '../../../ReduxToolkit/Seller/sellerAuthenticationSlice';
 import { useNavigate } from 'react-router-dom';
 import { useFormik } from 'formik';
 

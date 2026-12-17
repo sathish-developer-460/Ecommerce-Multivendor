@@ -3,7 +3,7 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import DealCard from "./DealCard";
-import { useAppSelector } from "../../../../Redux Toolkit/Store";
+import { useAppSelector } from "../../../../ReduxToolkit/Store";
 import type { Deal } from "../../../../types/dealTypes";
 
 export default function DealSlider() {

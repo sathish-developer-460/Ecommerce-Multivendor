@@ -1,5 +1,5 @@
 import React from 'react'
-import { useAppSelector } from '../../../Redux Toolkit/Store'
+import { useAppSelector } from '../../../ReduxToolkit/Store'
 import AddressCard from '../Checkout/AddressCard'
 import UserAddressCard from './UserAddressCard'
 

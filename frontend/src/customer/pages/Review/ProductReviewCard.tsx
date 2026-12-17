@@ -4,8 +4,8 @@ import { Rating, Box, Typography, Grid } from "@mui/material";
 import type { Review } from "../../../types/reviewTypes";
 import DeleteIcon from '@mui/icons-material/Delete';
 import { red } from "@mui/material/colors";
-import { useAppDispatch, useAppSelector } from "../../../Redux Toolkit/Store";
-import { deleteReview } from "../../../Redux Toolkit/Customer/ReviewSlice";
+import { useAppDispatch, useAppSelector } from "../../../ReduxToolkit/Store";
+import { deleteReview } from "../../../ReduxToolkit/Customer/ReviewSlice";
 
 interface ProductReviewCardProps {
   item: Review;
@@ -21,7 +21,7 @@ const ProductReviewCard = ({ item }: ProductReviewCardProps) => {
   return (
     <div className="flex justify-between">
       <Grid container spacing={2} gap={3}>
-        <Grid item xs={1}>
+        <Grid size={1}>
           <Box>
             <Avatar
               className="text-white"
@@ -33,7 +33,7 @@ const ProductReviewCard = ({ item }: ProductReviewCardProps) => {
             </Avatar>
           </Box>
         </Grid>
-        <Grid item xs={9}>
+        <Grid size={9}>
           <div className="space-y-2">
             <div className="">
               <p className="font-semibold text-lg">{item.user.fullName}</p>

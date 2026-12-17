@@ -10,7 +10,7 @@ import {
 import React, { useEffect, useState } from "react";
 import EditIcon from "@mui/icons-material/Edit";
 import ProfileFildCard from "../../../seller/pages/Account/ProfileFildCard";
-import { useAppSelector } from "../../../Redux Toolkit/Store";
+import { useAppSelector } from "../../../ReduxToolkit/Store";
 import { style } from "../../../seller/pages/Account/Profile";
 
 const UserDetails = () => {

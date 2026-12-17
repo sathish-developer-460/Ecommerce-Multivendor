@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
-import { useAppDispatch, useAppSelector } from '../../../Redux Toolkit/Store'
-import { getWishlistByUserId } from '../../../Redux Toolkit/Customer/WishlistSlice';
+import { useAppDispatch, useAppSelector } from '../../../ReduxToolkit/Store'
+import { getWishlistByUserId } from '../../../ReduxToolkit/Customer/WishlistSlice';
 import WishlistProductCard from './WishlistProductCard';
 
 const Wishlist = () => {

@@ -7,9 +7,9 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import BecomeSellerFormStep4 from "./BecomeSellerFormStep4";
 import { useDispatch } from "react-redux";
-import { useAppDispatch, useAppSelector } from "../../../Redux Toolkit/Store";
+import { useAppDispatch, useAppSelector } from "../../../ReduxToolkit/Store";
 import SellerLoginForm from "./SellerLoginForm";
-import { createSeller } from "../../../Redux Toolkit/Seller/sellerAuthenticationSlice";
+import { createSeller } from "../../../ReduxToolkit/Seller/sellerAuthenticationSlice";
 
 const steps = [
     "Tax Details & Mobile",
