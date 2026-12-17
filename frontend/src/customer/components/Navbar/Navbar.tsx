@@ -19,7 +19,7 @@ import CategorySheet from "./CategorySheet";
 import DrawerList from "./DrawerList";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
-import { useAppDispatch, useAppSelector } from "../../../ReduxToolkit/Store";
+import store, { useAppDispatch, useAppSelector } from "../../../ReduxToolkit/Store";
 import { FavoriteBorder } from "@mui/icons-material";
 
 
@@ -29,7 +29,10 @@ const Navbar = () => {
   const theme = useTheme();
   const isLarge = useMediaQuery(theme.breakpoints.up("lg"));
   const dispatch = useAppDispatch();
-  const { user, auth, cart, sellers } = useAppSelector((store) => store);
+  // const { user, auth, cart, sellers } = useAppSelector((store) => store);
+  const user= useAppSelector((store)=> store.user);
+  const cart= useAppSelector((store)=> store.cart);
+  const sellers= useAppSelector((store)=> store.sellers);
   const navigate = useNavigate();
   
 
@@ -76,7 +79,7 @@ const Navbar = () => {
           ems-center font-medium text-gray-800 "
             >
               {mainCategory.map((item) => (
-                <li
+                <li key={item.categoryId}
                   onMouseLeave={() => {
                     // setSelectedCategory("")
                     setShowSheet(false);

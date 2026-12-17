@@ -1,3 +1,4 @@
+
 package com.sathish.ecommerce.multivendor.config;
 
 import java.io.IOException;
@@ -25,15 +26,28 @@ import jakarta.servlet.http.HttpServletResponse;
 public class JwtTokenValidator extends OncePerRequestFilter {
 
     @Override
-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+
+        return "OPTIONS".equalsIgnoreCase(request.getMethod());
+    }
+
+    @Override
+    protected void doFilterInternal(
+            HttpServletRequest request,
+            HttpServletResponse response,
             FilterChain filterChain) throws ServletException, IOException {
 
         String jwt = request.getHeader(JWT_CONSTANT.JWT_HEADER);
 
         if (jwt != null && jwt.startsWith("Bearer ")) {
+
             jwt = jwt.substring(7);
+
             try {
-                SecretKey key = Keys.hmacShaKeyFor(JWT_CONSTANT.SECRET_KEY.getBytes(StandardCharsets.UTF_8));
+
+                SecretKey key = Keys.hmacShaKeyFor(
+                        JWT_CONSTANT.SECRET_KEY.getBytes(StandardCharsets.UTF_8));
+
                 Claims claims = Jwts.parser()
                         .verifyWith(key)
                         .build()
@@ -41,13 +55,25 @@ public class JwtTokenValidator extends OncePerRequestFilter {
                         .getPayload();
 
                 String email = String.valueOf(claims.get("email"));
-                String authorities = String.valueOf(claims.get("authorities"));
 
-                List<GrantedAuthority> auths = AuthorityUtils.commaSeparatedStringToAuthorityList(authorities);
-                Authentication authentication = new UsernamePasswordAuthenticationToken(email, null, auths);
-                SecurityContextHolder.getContext().setAuthentication(authentication);
+                String authorities = String.valueOf(
+                        claims.get("authorities"));
+
+                List<GrantedAuthority> auths = AuthorityUtils.commaSeparatedStringToAuthorityList(
+                        authorities);
+
+                Authentication authentication = new UsernamePasswordAuthenticationToken(
+                        email,
+                        null,
+                        auths);
+
+                SecurityContextHolder.getContext()
+                        .setAuthentication(authentication);
+
             } catch (Exception e) {
-                throw new BadCredentialsException("Invalid JWT token...");
+
+                throw new BadCredentialsException(
+                        "Invalid JWT token...");
             }
         }
 

@@ -1,6 +1,7 @@
 import React from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
+
 import {
   Button,
   TextField,
@@ -12,6 +13,7 @@ import {
   Box,
   FormHelperText,
 } from "@mui/material";
+
 import { menLevelTwo } from "../../../data/category/levelTwo/menLevelTwo";
 import { womenLevelTwo } from "../../../data/category/levelTwo/womenLevelTwo";
 import { menLevelThree } from "../../../data/category/levelThree/menLevelThree";
@@ -20,9 +22,12 @@ import { furnitureLevelThree } from "../../../data/category/levelThree/furniture
 import { electronicsLevelThree } from "../../../data/category/levelThree/electronicsLevelThree";
 import { furnitureLevelTwo } from "../../../data/category/levelTwo/furnitureLevelTwo";
 import { electronicsLevelTwo } from "../../../data/category/levelTwo/electronicsLavelTwo";
+
 import { useAppDispatch } from "../../../ReduxToolkit/Store";
 import { updateHomeCategory } from "../../../ReduxToolkit/Admin/AdminSlice";
+
 import type { HomeCategory } from "../../../types/homeDataTypes";
+
 const mainCategory = [
   { categoryId: "men", name: "Men" },
   { categoryId: "women", name: "Women" },
@@ -130,7 +135,7 @@ const UpdateHomeCategoryForm = ({
         >
           {/* <MenuItem value=""><em>None</em></MenuItem> */}
           {mainCategory.map((item) => (
-            <MenuItem value={item.categoryId}>{item.name}</MenuItem>
+            <MenuItem key={item.categoryId} value={item.categoryId}>{item.name}</MenuItem>
           ))}
         </Select>
         {formik.touched.category && formik.errors.category && (
@@ -154,7 +159,7 @@ const UpdateHomeCategoryForm = ({
         >
           {formik.values.category &&
             categoryTwo[formik.values.category]?.map((item) => (
-              <MenuItem value={item.categoryId}>{item.name}</MenuItem>
+              <MenuItem key={item.categoryId} value={item.categoryId}>{item.name}</MenuItem>
             ))}
         </Select>
         {formik.touched.category && formik.errors.category && (
@@ -183,7 +188,7 @@ const UpdateHomeCategoryForm = ({
               categoryThree[formik.values.category],
               formik.values.category2
             )?.map((item: any) => (
-              <MenuItem value={item.categoryId}>{item.name}</MenuItem>
+              <MenuItem key={item.categoryId} value={item.categoryId}>{item.name}</MenuItem>
             ))}
         </Select>
         {formik.touched.category && formik.errors.category && (
