@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import AdminRoutes from '../../../Routes/AdminRouter'
 // import DrawerList from './DrawerList'
-import Navbar from '../../../admin seller/components/navbar/Navbar'
+import Navbar from '../../../components/Navbar'
 import AdminDrawerList from '../../components/AdminDrawerList'
 import { Alert, Snackbar } from '@mui/material'
 import { useAppSelector } from '../../../ReduxToolkit/Store'

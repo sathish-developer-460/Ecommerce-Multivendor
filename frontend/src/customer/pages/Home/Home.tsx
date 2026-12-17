@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
 import Banner from './Banner/Banner'
 import HomeCategory from './HomeCategory/HomeCategory'
-import TopBrand from './TopBrands/Grid'
-import ElectronicCategory from './ElectricCategory/ElectronicCategory'
+import TopBrand from './CategoryGrid/CategoryGrid'
+import ElectronicCategory from './ElectricCategory/ElectricCategory'
 import ChatBubbleIcon from '@mui/icons-material/ChatBubble';
 import { Backdrop, Button, CircularProgress } from '@mui/material'
 import ChatBot from '../ChatBot/ChatBot'

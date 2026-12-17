@@ -19,7 +19,7 @@ const AddressCard: React.FC<AddressCardProps> = ({ value, selectedValue, handleC
                     onChange={handleChange}
                     value={value}
                     name="radio-buttons"
-                    inputProps={{ 'aria-label': 'B' }}
+                    slotProps={{ input: { 'aria-label': 'B' } }}
                 />
             </div>
 

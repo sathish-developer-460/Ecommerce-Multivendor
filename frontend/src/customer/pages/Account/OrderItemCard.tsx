@@ -4,7 +4,7 @@ import { Avatar, Button } from '@mui/material';
 import { teal } from '@mui/material/colors';
 import { useNavigate } from 'react-router-dom';
 import type { Order, OrderItem } from '../../../types/orderTypes';
-import { formatDate } from '../../Util/fomateDate';
+import { formatDate } from '../../../Util/fomateDate';
 
 interface OrderItemCardProps{
     item:OrderItem,

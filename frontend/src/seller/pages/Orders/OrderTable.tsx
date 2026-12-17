@@ -137,9 +137,9 @@ export default function OrderTable() {
                                         anchorEl={anchorEl[item.id]}
                                         open={Boolean(anchorEl[item.id])}
                                         onClose={() => handleClose(item.id)}
-                                        MenuListProps={{
+                                        slotProps={{ list: {
                                             'aria-labelledby': `status-menu ${item.id}`,
-                                        }}
+                                        } }}
                                     >
                                         {orderStatus.map((status) =>
                                             <MenuItem

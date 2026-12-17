@@ -12,7 +12,7 @@ import {
 import ProfileFildCard from "./ProfileFildCard";
 import EditIcon from "@mui/icons-material/Edit";
 import PersonalDetailsForm from "./PersionalDetailsForm";
-import BusinessDetailsForm from "./BussinessDetailsForm";
+import BusinessDetailsForm from "./BusinessDetailsForm";
 import PickupAddressForm from "./PickupAddressForm";
 import BankDetailsForm from "./BankDetailsForm";
 

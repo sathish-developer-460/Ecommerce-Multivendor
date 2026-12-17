@@ -12,7 +12,7 @@ import {
     CircularProgress,
 } from '@mui/material';
 import CloseIcon from "@mui/icons-material/Close";
-import { uploadToCloudinary } from '../../../Util/uploadToCloudnary';
+import { uploadToCloudinary } from '../../../Util/uploadToCloudinary';
 import AddPhotoAlternateIcon from "@mui/icons-material/AddPhotoAlternate";
 import { useAppDispatch } from '../../../ReduxToolkit/Store';
 import { createReview } from '../../../ReduxToolkit/Customer/ReviewSlice';

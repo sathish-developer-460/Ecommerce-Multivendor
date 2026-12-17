@@ -1,14 +1,14 @@
 import React from 'react'
-import { menLevelThree } from '../../../data/category/level three/menLevelThree'
-import { menLevelTwo } from '../../../data/category/level two/menLevelTwo'
-import { womenLevelThree } from '../../../data/category/level three/womenLevelThree'
-import { womenLevelTwo } from '../../../data/category/level two/womenLevelTwo'
+import { menLevelThree } from '../../../data/category/levelThree/menLevelThree'
+import { menLevelTwo } from '../../../data/category/levelTwo/menLevelTwo'
+import { womenLevelThree } from '../../../data/category/levelThree/womenLevelThree'
+import { womenLevelTwo } from '../../../data/category/levelTwo/womenLevelTwo'
 import { useNavigate } from 'react-router-dom'
 import { Box } from '@mui/material'
-import { electronicsLevelTwo } from '../../../data/category/level two/electronicsLavelTwo'
-import { furnitureLevelTwo } from '../../../data/category/level two/furnitureLevleTwo'
-import { furnitureLevelThree } from '../../../data/category/level three/furnitureLevelThree'
-import { electronicsLevelThree } from '../../../data/category/level three/electronicsLevelThree'
+import { electronicsLevelTwo } from '../../../data/category/levelTwo/electronicsLavelTwo'
+import { furnitureLevelTwo } from '../../../data/category/levelTwo/furnitureLevelTwo'
+import { furnitureLevelThree } from '../../../data/category/levelThree/furnitureLevelThree'
+import { electronicsLevelThree } from '../../../data/category/levelThree/electronicsLevelThree'
 
 const categoryTwo: { [key: string]: any[] } = {
 
