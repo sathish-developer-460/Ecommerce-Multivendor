@@ -58,7 +58,7 @@ public class SellerController {
         VerificationCode verificationCode = verificationService.createVerificationCode(otp, req.getEmail());
 
         emailService.sendVerificationOtpEmail(req.getEmail(), verificationCode.getOtp(),
-                "Zosh Bazaar Login OTP", "Your login OTP is - ");
+                "Zosh Bazaar Login OTP", "Your login OTP is - " + verificationCode.getOtp());
 
         ApiResponse res = new ApiResponse();
         res.setMessage("OTP sent successfully");

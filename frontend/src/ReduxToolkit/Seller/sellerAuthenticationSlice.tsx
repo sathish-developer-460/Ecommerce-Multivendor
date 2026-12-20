@@ -25,7 +25,7 @@ const API_URL = '/sellers';
 // Define async thunks for sending and verifying OTP
 export const sendLoginOtp = createAsyncThunk('otp/sendLoginOtp', async (email: string, { rejectWithValue }) => {
     try {
-        const {data}=await api.post('/sellers/sent/login-top', { email });
+        const {data}=await api.post('/sellers/sent/login-otp', { email });
         console.log("otp sent - ", email, data)
         return { email };
     } catch (error:any) {
@@ -37,7 +37,7 @@ export const sendLoginOtp = createAsyncThunk('otp/sendLoginOtp', async (email: s
 export const verifyLoginOtp = createAsyncThunk('otp/verifyLoginOtp', 
     async (data: { email: string; otp: string, navigate:any }, { rejectWithValue }) => {
     try {
-        const response = await api.post('/sellers/verify/login-top', data);
+        const response = await api.post('/sellers/verify/login-otp', data);
         console.log("login seller success - ", response.data)
         localStorage.setItem("jwt",response.data.jwt)
         data.navigate("/seller")

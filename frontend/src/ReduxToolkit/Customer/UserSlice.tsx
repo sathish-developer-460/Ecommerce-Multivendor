@@ -13,7 +13,7 @@ const initialState: UserState = {
 };
 
 // Define the base URL for the API
-const API_URL = "/api/users";
+const API_URL = "/users";
 
 export const fetchUserProfile = createAsyncThunk<
   User,

@@ -17,71 +17,69 @@ import org.springframework.web.client.RestTemplate;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 
-import jakarta.servlet.http.HttpServletRequest;
-
 @Configuration
 @EnableWebSecurity
 public class AppConfig {
 
-    @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        @Bean
+        SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-        http
-                .sessionManagement(management -> management
-                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/api/products/*/reviews").permitAll()
-                        .requestMatchers("/api/**").authenticated()
-                        .anyRequest().permitAll())
-                .addFilterBefore(
-                        new JwtTokenValidator(),
-                        BasicAuthenticationFilter.class)
-                .csrf(csrf -> csrf.disable())
-                .cors(cors -> cors.configurationSource(corsConfigurationSource()));
+                http
+                                .sessionManagement(management -> management
+                                                .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                                .authorizeHttpRequests(authorize -> authorize
+                                                .requestMatchers("/api/products/*/reviews").permitAll()
+                                                .requestMatchers("/api/**").authenticated()
+                                                .anyRequest().permitAll())
+                                .addFilterBefore(
+                                                new JwtTokenValidator(),
+                                                BasicAuthenticationFilter.class)
+                                .csrf(csrf -> csrf.disable())
+                                .cors(cors -> cors.configurationSource(corsConfigurationSource()));
 
-        return http.build();
-    }
+                return http.build();
+        }
 
-    private CorsConfigurationSource corsConfigurationSource() {
+        private CorsConfigurationSource corsConfigurationSource() {
 
-        return request -> {
+                return request -> {
 
-            CorsConfiguration cfg = new CorsConfiguration();
+                        CorsConfiguration cfg = new CorsConfiguration();
 
-            cfg.setAllowedOrigins(
-                    Collections.singletonList("http://localhost:3000"));
+                        cfg.setAllowedOrigins(
+                                        Collections.singletonList("http://localhost:3000"));
 
-            cfg.setAllowedMethods(
-                    Arrays.asList(
-                            "GET",
-                            "POST",
-                            "PUT",
-                            "DELETE",
-                            "PATCH",
-                            "OPTIONS"));
+                        cfg.setAllowedMethods(
+                                        Arrays.asList(
+                                                        "GET",
+                                                        "POST",
+                                                        "PUT",
+                                                        "DELETE",
+                                                        "PATCH",
+                                                        "OPTIONS"));
 
-            cfg.setAllowedHeaders(
-                    Collections.singletonList("*"));
+                        cfg.setAllowedHeaders(
+                                        Collections.singletonList("*"));
 
-            cfg.setAllowCredentials(true);
+                        cfg.setAllowCredentials(true);
 
-            cfg.setExposedHeaders(
-                    Collections.singletonList("Authorization"));
+                        cfg.setExposedHeaders(
+                                        Collections.singletonList("Authorization"));
 
-            cfg.setMaxAge(
-                    java.time.Duration.ofSeconds(36001));
+                        cfg.setMaxAge(
+                                        java.time.Duration.ofSeconds(36001));
 
-            return cfg;
-        };
-    }
+                        return cfg;
+                };
+        }
 
-    @Bean
-    PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
+        @Bean
+        PasswordEncoder passwordEncoder() {
+                return new BCryptPasswordEncoder();
+        }
 
-    @Bean
-    public RestTemplate restTemplate() {
-        return new RestTemplate();
-    }
+        @Bean
+        public RestTemplate restTemplate() {
+                return new RestTemplate();
+        }
 }

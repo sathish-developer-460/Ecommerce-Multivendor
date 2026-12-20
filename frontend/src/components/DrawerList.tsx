@@ -23,13 +23,14 @@ const DrawerList = ({ menu, menu2, toggleDrawer }: DrawerListProps) => {
                     <div className="space-y-2">
                         {
                             menu.map((item: any, index: number) => (
-                                <div onClick={() => navigate(item.path)} className="pr-9 cursor-pointer" key={index}>
-                                    <p className={`${item.path == location.pathname ? "bg-primary-color text-white" : "text-primary-color"} flex items-center px-5 py-3 rounded-r-full`}>
+                                <div 
+                                onClick={() => navigate(item.path)} className="pr-9 cursor-pointer" key={index}>
+                                 <div className={`${item.path === location.pathname ? "bg-primary-color text-white" : "text-primary-color"} flex items-center px-5 py-3 rounded-r-full`}>
                                         <ListItemIcon>
                                             {item.path === location.pathname ? item.activeIcon : item.icon}
                                         </ListItemIcon>
                                         <ListItemText primary={item.name} />
-                                    </p>
+                                        </div>
                                 </div>))
                         }
                     </div>
@@ -37,9 +38,9 @@ const DrawerList = ({ menu, menu2, toggleDrawer }: DrawerListProps) => {
                     <Divider />
                     <div className="space-y-2">
                         {
-                            menu.map((item: any, index: number) => (
+                            menu2.map((item: any, index: number) => (
                                 <div onClick={() => navigate(item.path)} className="pr-9 cursor-pointer" key={index}>
-                                    <p className={`${item.path == location.pathname ? "bg-primary-color text-white" : "text-primary-color"} flex items-center px-5 py-3 rounded-r-full`}>
+                                    <p className={`${item.path === location.pathname ? "bg-primary-color text-white" : "text-primary-color"} flex items-center px-5 py-3 rounded-r-full`}>
                                         <ListItemIcon>
                                             {item.path === location.pathname ? item.activeIcon : item.icon}
                                         </ListItemIcon>

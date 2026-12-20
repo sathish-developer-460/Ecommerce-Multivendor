@@ -16,7 +16,7 @@ const SellerLoginForm = () => {
     const [timer, setTimer] = useState<number>(30); // Timer state
     const [isTimerActive, setIsTimerActive] = useState<boolean>(false);
     const dispatch = useAppDispatch();
-    const { sellerAuth } = useAppSelector(store => store)
+    const  sellerAuth  = useAppSelector(store => store.sellerAuth)
 
     const formik = useFormik({
         initialValues: {

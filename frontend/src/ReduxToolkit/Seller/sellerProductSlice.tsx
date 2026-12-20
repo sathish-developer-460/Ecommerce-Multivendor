@@ -1,13 +1,19 @@
 import { createSlice, createAsyncThunk, type PayloadAction } from "@reduxjs/toolkit";
-import axios from "axios";
 import { api } from "../../Config/Api";
 import type { Product } from "../../types/productTypes";
 
-const API_URL = "/sellers/product";
+const API_URL = "/sellers/products";
+
+// Reads the best error message from whatever the backend returned
+const getErrorMessage = (payload: any, fallback: string): string => {
+  if (typeof payload === "string") return payload;
+  if (payload?.message) return payload.message;
+  return fallback;
+};
 
 export const fetchSellerProducts = createAsyncThunk<Product[], any>(
   "sellerProduct/fetchSellerProducts",
-  async (jwt, { rejectWithValue }) => { 
+  async (jwt, { rejectWithValue }) => {
     try {
       const response = await api.get<Product[]>(API_URL, {
         headers: { Authorization: `Bearer ${jwt}` },
@@ -16,7 +22,7 @@ export const fetchSellerProducts = createAsyncThunk<Product[], any>(
       return response.data;
     } catch (error: any) {
       console.log("error ", error.response);
-      return rejectWithValue(error.response.data);
+      return rejectWithValue(error.response?.data || { message: error.message });
     }
   }
 );
@@ -35,7 +41,7 @@ export const createProduct = createAsyncThunk<
       return response.data;
     } catch (error: any) {
       console.log("error ", error.response);
-      return rejectWithValue(error.response.data);
+      return rejectWithValue(error.response?.data || { message: error.message });
     }
   }
 );
@@ -47,18 +53,20 @@ export const updateProduct = createAsyncThunk<
   "sellerProduct/updateProduct",
   async ({ productId, product }, { rejectWithValue }) => {
     try {
-      const response = await api.patch(`${API_URL}/${productId}`, product, {
+      const response = await api.put(`${API_URL}/${productId}`, product, {
         headers: { Authorization: `Bearer ${localStorage.getItem("jwt")}` },
       });
       console.log("product updated ", response.data);
       return response.data;
     } catch (error: any) {
       console.log("error ", error);
-      return rejectWithValue(error.response.data);
+      return rejectWithValue(error.response?.data || { message: error.message });
     }
   }
 );
 
+// NOTE: your backend has no "/{productId}/stock" endpoint yet,
+// so this will return 404 until you add one in SellerProductController.
 export const updateProductStock = createAsyncThunk<any, any>(
   "sellerProduct/updateProductStock",
   async (productId, { rejectWithValue }) => {
@@ -74,7 +82,7 @@ export const updateProductStock = createAsyncThunk<any, any>(
       return response.data;
     } catch (error: any) {
       console.log("error ", error);
-      return rejectWithValue(error.response.data);
+      return rejectWithValue(error.response?.data || { message: error.message });
     }
   }
 );
@@ -83,9 +91,11 @@ export const deleteProduct = createAsyncThunk<void, number>(
   "sellerProduct/deleteProduct",
   async (productId, { rejectWithValue }) => {
     try {
-      await api.delete(`${API_URL}/${productId}`);
+      await api.delete(`${API_URL}/${productId}`, {
+        headers: { Authorization: `Bearer ${localStorage.getItem("jwt")}` },
+      });
     } catch (error: any) {
-      return rejectWithValue(error.response.data);
+      return rejectWithValue(error.response?.data || { message: error.message });
     }
   }
 );
@@ -124,7 +134,7 @@ const sellerProductSlice = createSlice({
       )
       .addCase(fetchSellerProducts.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.error.message || "Failed to fetch products";
+        state.error = getErrorMessage(action.payload, "Failed to fetch products");
       })
       .addCase(createProduct.pending, (state) => {
         state.loading = true;
@@ -141,7 +151,7 @@ const sellerProductSlice = createSlice({
       )
       .addCase(createProduct.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.error.message || "Failed to create product";
+        state.error = getErrorMessage(action.payload, "Failed to create product");
         state.productCreated = false;
       })
       .addCase(updateProduct.pending, (state) => {
@@ -162,7 +172,7 @@ const sellerProductSlice = createSlice({
       )
       .addCase(updateProduct.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.error.message || "Failed to update product";
+        state.error = getErrorMessage(action.payload, "Failed to update product");
       })
       .addCase(
         updateProductStock.fulfilled,
@@ -188,7 +198,7 @@ const sellerProductSlice = createSlice({
       })
       .addCase(deleteProduct.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.error.message || "Failed to delete product";
+        state.error = getErrorMessage(action.payload, "Failed to delete product");
       });
   },
 });
