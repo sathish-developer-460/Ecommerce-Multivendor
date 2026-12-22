@@ -62,6 +62,7 @@ public class ProductServiceImpl implements ProductService {
         product.setSeller(seller);
         product.setCategory(category3);
         product.setDescription(request.getDescription());
+        product.setQuantity(request.getQuantity());
         product.setCreatedAt(LocalDateTime.now());
         product.setTitle(request.getTitle());
         product.setColor(request.getColor());

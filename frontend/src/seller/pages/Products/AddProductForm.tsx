@@ -87,7 +87,7 @@ const sellerProduct = useAppSelector(store => store.sellerProduct);
             description: "",
             mrpPrice: "",
             sellingPrice: "",
-            quantity: "",
+            quantity: 1,
             color: "",
             images: [],
             category: "",
@@ -96,10 +96,16 @@ const sellerProduct = useAppSelector(store => store.sellerProduct);
             sizes: "",
         },
         // validationSchema: validationSchema,
-        onSubmit: (values) => {
-            dispatch(createProduct({ request: values, jwt: localStorage.getItem("jwt") }))
-            console.log(values);
-        },
+   onSubmit: (values) => {
+    const request = {
+        ...values,
+        mrpPrice: Number(values.mrpPrice) || 0,
+        sellingPrice: Number(values.sellingPrice) || 0,
+        quantity: Number(values.quantity) || 1,
+    };
+    dispatch(createProduct({ request, jwt: localStorage.getItem("jwt") }));
+    console.log(request);
+},
     });
 
     const handleImageChange = async (event: any) => {

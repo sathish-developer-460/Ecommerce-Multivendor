@@ -32,12 +32,16 @@ const user = useAppSelector(store => store.user)
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (localStorage.getItem("jwt")) {
-      dispatch(fetchUserProfile({ jwt: localStorage.getItem("jwt") || auth.jwt || "", navigate }));
-      dispatch(fetchSellerProfile(localStorage.getItem("jwt") || sellerAuth.jwt))
-    }
+    const jwt = localStorage.getItem("jwt");
+    if (!jwt) return;
 
-  }, [auth.jwt, sellerAuth.jwt])
+    dispatch(fetchSellerProfile(jwt))
+      .unwrap()
+      .catch(() => {
+        // not a seller, so load the customer profile instead
+        dispatch(fetchUserProfile({ jwt, navigate }));
+      });
+  }, [auth.jwt, sellerAuth.jwt]);
 
   useEffect(() => {
     dispatch(createHomeCategories(homeCategories))
