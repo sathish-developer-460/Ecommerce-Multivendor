@@ -8,42 +8,40 @@ import {
     RadioGroup,
 } from "@mui/material";
 import React, { useState } from "react";
-import { brands } from "../../../data/Filter/brand";
 import { teal } from "@mui/material/colors";
 import { colors } from "../../../data/Filter/color";
 import { price } from "../../../data/Filter/price";
 import { discount } from "../../../data/Filter/discount";
 import { useSearchParams } from "react-router-dom";
 
+const labelSx = {
+    fontSize: "16px",
+    fontWeight: "bold",
+    pb: "14px",
+    color: teal[600],
+};
+
 const FilterSection = () => {
     const [expendColor, setExpendColor] = useState(false);
-    const [expendBrand, setExpendBrand] = useState(false);
-
     const [searchParams, setSearchParams] = useSearchParams();
 
-    const handleExpendBrand = () => {
-        setExpendBrand(!expendBrand);
-    };
     const handleExpendColor = () => {
         setExpendColor(!expendColor);
     };
 
     const updateFilterParams = (e: any) => {
         const { value, name } = e.target;
+        const params = new URLSearchParams(searchParams);
         if (value) {
-            searchParams.set(name, value);
+            params.set(name, value);
         } else {
-            searchParams.delete(name);
+            params.delete(name);
         }
-        setSearchParams(searchParams);
+        setSearchParams(params);
     };
 
     const clearAllFilters = () => {
-        console.log("clearAllFilters", searchParams)
-        searchParams.forEach((value: any, key: any) => {
-            searchParams.delete(key);
-        });
-        setSearchParams(searchParams);
+        setSearchParams(new URLSearchParams());
     };
 
     return (
@@ -59,72 +57,23 @@ const FilterSection = () => {
                 </Button>
             </div>
             <Divider />
+
             <div className="px-9 space-y-6">
-                {/* <section>
-          <FormControl>
-            <FormLabel
-              sx={{
-                fontSize: "16px",
-                fontWeight: "bold",
-                pb: "14px",
-                color: teal[600],
-              }}
-              className="text-2xl font-semibold"
-              id="brand"
-            >
-              Brand
-            </FormLabel>
-            <RadioGroup
-              onChange={updateFilterParams}
-              aria-labelledby="brand"
-              defaultValue=""
-              name="brand"
-            >
-              {brands
-                .slice(0, expendBrand ? brands.length : 5)
-                .map((item, index) => (
-                  <FormControlLabel
-                    key={item.name}
-                    value={item.value}
-                    control={<Radio size="small" />}
-                    label={item.name}
-                  />
-                ))}
-            </RadioGroup>
-          </FormControl>
-          <div>
-            <button
-              onClick={handleExpendBrand}
-              className="text-teal-600 cursor-pointer hover:text-teal-900 flex items-center"
-            >
-              {expendBrand ? "hide" : `+ ${brands.length - 5} more`}
-            </button>
-          </div>
-        </section>
-        <Divider /> */}
+                {/* COLOR */}
                 <section>
                     <FormControl sx={{ zIndex: 0 }}>
-                        <FormLabel
-                            sx={{
-                                fontSize: "16px",
-                                fontWeight: "bold",
-                                pb: "14px",
-                                color: teal[600],
-                            }}
-                            className="text-2xl font-semibold"
-                            id="color"
-                        >
+                        <FormLabel sx={labelSx} className="text-2xl font-semibold" id="color">
                             Color
                         </FormLabel>
                         <RadioGroup
                             onChange={updateFilterParams}
                             aria-labelledby="color"
-                            defaultValue=""
+                            value={searchParams.get("color") || ""}
                             name="color"
                         >
                             {colors
                                 .slice(0, expendColor ? colors.length : 5)
-                                .map((item, index) => (
+                                .map((item) => (
                                     <FormControlLabel
                                         sx={{ fontSize: "12px" }}
                                         key={item.name}
@@ -135,8 +84,7 @@ const FilterSection = () => {
                                                 <p>{item.name}</p>
                                                 <span
                                                     style={{ backgroundColor: item.hex }}
-                                                    className={` h-5 w-5 rounded-full ${item.name === "White" ? "border" : "border"
-                                                        }`}
+                                                    className="h-5 w-5 rounded-full border"
                                                 ></span>
                                             </div>
                                         }
@@ -155,27 +103,19 @@ const FilterSection = () => {
                 </section>
                 <Divider />
 
+                {/* PRICE */}
                 <section>
                     <FormControl>
-                        <FormLabel
-                            sx={{
-                                fontSize: "16px",
-                                fontWeight: "bold",
-                                pb: "14px",
-                                color: teal[600],
-                            }}
-                            className="text-2xl font-semibold"
-                            id="price"
-                        >
+                        <FormLabel sx={labelSx} className="text-2xl font-semibold" id="price">
                             Price
                         </FormLabel>
                         <RadioGroup
                             name="price"
                             onChange={updateFilterParams}
                             aria-labelledby="price"
-                            defaultValue=""
+                            value={searchParams.get("price") || ""}
                         >
-                            {price.map((item, index) => (
+                            {price.map((item) => (
                                 <FormControlLabel
                                     key={item.name}
                                     value={item.value}
@@ -187,27 +127,20 @@ const FilterSection = () => {
                     </FormControl>
                 </section>
                 <Divider />
+
+                {/* DISCOUNT */}
                 <section>
                     <FormControl>
-                        <FormLabel
-                            sx={{
-                                fontSize: "16px",
-                                fontWeight: "bold",
-                                pb: "14px",
-                                color: teal[600],
-                            }}
-                            className="text-2xl font-semibold"
-                            id="brand"
-                        >
+                        <FormLabel sx={labelSx} className="text-2xl font-semibold" id="discount">
                             Discount
                         </FormLabel>
                         <RadioGroup
                             name="discount"
                             onChange={updateFilterParams}
-                            aria-labelledby="brand"
-                            defaultValue=""
+                            aria-labelledby="discount"
+                            value={searchParams.get("discount") || ""}
                         >
-                            {discount.map((item, index) => (
+                            {discount.map((item) => (
                                 <FormControlLabel
                                     key={item.name}
                                     value={item.value}
