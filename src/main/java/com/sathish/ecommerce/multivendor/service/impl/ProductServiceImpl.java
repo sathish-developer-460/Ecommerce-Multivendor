@@ -75,8 +75,8 @@ public class ProductServiceImpl implements ProductService {
     }
 
     private int calculateDiscountPercentage(int mrpPrice, int sellingPrice) {
-        if (mrpPrice < 0) {
-            throw new IllegalArgumentException("Actual price must be greater than 0");
+        if (mrpPrice <= 0) {
+            throw new IllegalArgumentException("MRP price must be greater than 0");
         }
         double discount = mrpPrice - sellingPrice;
         // convert this discount into percentage
@@ -85,16 +85,42 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public void deleteProduct(Long productId) {
+    public void deleteProduct(Long productId) throws ProductException {
         Product product = findProductById(productId);
         productRepository.delete(product);
     }
 
+    // Copies ONLY the editable fields onto the existing product.
+    // seller, category, createdAt and reviews are never taken from the request
+    // body.
     @Override
     public Product updateProduct(Long productId, Product product) throws ProductException {
-        findProductById(productId);
-        product.setId(productId);
-        return productRepository.save(product);
+        Product existing = findProductById(productId);
+
+        if (product.getTitle() != null) {
+            existing.setTitle(product.getTitle());
+        }
+        if (product.getDescription() != null) {
+            existing.setDescription(product.getDescription());
+        }
+        if (product.getColor() != null) {
+            existing.setColor(product.getColor());
+        }
+        if (product.getSizes() != null) {
+            existing.setSizes(product.getSizes());
+        }
+        if (product.getImages() != null) {
+            existing.getImages().clear();
+            existing.getImages().addAll(product.getImages());
+        }
+
+        existing.setQuantity(Math.max(product.getQuantity(), 0));
+        existing.setMrpPrice(product.getMrpPrice());
+        existing.setSellingPrice(product.getSellingPrice());
+        existing.setDiscountPercent(
+                calculateDiscountPercentage(product.getMrpPrice(), product.getSellingPrice()));
+
+        return productRepository.save(existing);
     }
 
     @Override

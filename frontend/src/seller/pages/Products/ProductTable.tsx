@@ -6,12 +6,12 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
-import { Button, IconButton, styled } from '@mui/material';
+import { Alert, IconButton, styled } from '@mui/material';
 import { useAppDispatch, useAppSelector } from '../../../ReduxToolkit/Store';
-import { fetchSellerProducts, updateProductStock } from '../../../ReduxToolkit/Seller/sellerProductSlice';
+import { fetchSellerProducts, deleteProduct } from '../../../ReduxToolkit/Seller/sellerProductSlice';
 import EditIcon from '@mui/icons-material/Edit';
+import DeleteIcon from '@mui/icons-material/Delete';
 import { useNavigate } from 'react-router-dom';
-
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
     [`&.${tableCellClasses.head}`]: {
@@ -27,35 +27,39 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
     '&:nth-of-type(odd)': {
         backgroundColor: theme.palette.action.hover,
     },
-    // hide last border
     '&:last-child td, &:last-child th': {
         border: 0,
     },
 }));
 
 export default function ProductTable() {
-
-    const { sellerProduct } = useAppSelector(store => store);
+    const sellerProduct = useAppSelector(store => store.sellerProduct);
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
 
-
-
-
     React.useEffect(() => {
-        dispatch(fetchSellerProducts(localStorage.getItem("jwt")))
-    }, [])
+        dispatch(fetchSellerProducts(localStorage.getItem("jwt")));
+    }, [dispatch]);
 
-    const handleUpdateStack = (id: number | undefined) => () => {
-        dispatch(updateProductStock(id))
-    }
+    const handleDelete = (id: number | undefined, title: string) => () => {
+        if (id === undefined) return;
+        if (window.confirm(`Delete "${title}"? This cannot be undone.`)) {
+            dispatch(deleteProduct(id));
+        }
+    };
 
     return (
         <>
             <h1 className='pb-5 font-bold text-xl'>Products</h1>
 
+            {sellerProduct.error && (
+                <Alert severity="error" sx={{ mb: 2 }}>
+                    {sellerProduct.error}
+                </Alert>
+            )}
+
             <TableContainer component={Paper}>
-                <Table sx={{ minWidth: 700 }} aria-label="customized table">
+                <Table sx={{ minWidth: 700 }} aria-label="products table">
                     <TableHead>
                         <TableRow>
                             <StyledTableCell>Images</StyledTableCell>
@@ -63,8 +67,9 @@ export default function ProductTable() {
                             <StyledTableCell align="right">MRP</StyledTableCell>
                             <StyledTableCell align="right">Selling Price</StyledTableCell>
                             <StyledTableCell align="right">Color</StyledTableCell>
-                            <StyledTableCell align="right">Update Stock</StyledTableCell>
-                            <StyledTableCell align="right">Update</StyledTableCell>
+                            <StyledTableCell align="right">Stock</StyledTableCell>
+                            <StyledTableCell align="right">Edit</StyledTableCell>
+                            <StyledTableCell align="right">Delete</StyledTableCell>
                         </TableRow>
                     </TableHead>
                     <TableBody>
@@ -72,18 +77,32 @@ export default function ProductTable() {
                             <StyledTableRow key={item.id}>
                                 <StyledTableCell component="th" scope="row">
                                     <div className='flex gap-1 flex-wrap'>
-                                        {item.images.map((image) => <img className='w-20 rounded-md' src={image} alt="" />)}
-
+                                        {item.images?.map((image, index) => (
+                                            <img key={index} className='w-20 rounded-md' src={image} alt="" />
+                                        ))}
                                     </div>
-                                </StyledTableCell> 
+                                </StyledTableCell>
                                 <StyledTableCell align="right">{item.title}</StyledTableCell>
-                                <StyledTableCell align="right"> ₹{item.mrpPrice}.0</StyledTableCell>
-                                <StyledTableCell align="right"> ₹{item.sellingPrice}.0</StyledTableCell>
+                                <StyledTableCell align="right">₹{item.mrpPrice}</StyledTableCell>
+                                <StyledTableCell align="right">₹{item.sellingPrice}</StyledTableCell>
                                 <StyledTableCell align="right">{item.color}</StyledTableCell>
-                                <StyledTableCell align="right"> <Button onClick={handleUpdateStack(item.id)} size='small'>{item.in_stock ? "in_stock" : "out_stock"}</Button></StyledTableCell>
                                 <StyledTableCell align="right">
-                                    <IconButton onClick={(() => navigate("/seller/update-product/" + item.id))} color='primary' className='bg-primary-color'>
+                                    {(item.quantity ?? 0) > 0 ? `${item.quantity ?? 0} in stock` : "Out of stock"}
+                                </StyledTableCell>
+                                <StyledTableCell align="right">
+                                    <IconButton
+                                        onClick={() => navigate("/seller/update-product/" + item.id)}
+                                        color='primary'
+                                    >
                                         <EditIcon />
+                                    </IconButton>
+                                </StyledTableCell>
+                                <StyledTableCell align="right">
+                                    <IconButton
+                                        onClick={handleDelete(item.id, item.title)}
+                                        color='error'
+                                    >
+                                        <DeleteIcon />
                                     </IconButton>
                                 </StyledTableCell>
                             </StyledTableRow>
@@ -92,6 +111,5 @@ export default function ProductTable() {
                 </Table>
             </TableContainer>
         </>
-
     );
 }

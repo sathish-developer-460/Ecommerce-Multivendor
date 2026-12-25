@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { useFormik } from "formik";
-import * as Yup from "yup";
 import {
     TextField,
     Button,
@@ -8,7 +7,6 @@ import {
     Select,
     InputLabel,
     FormControl,
-    FormHelperText,
     Grid,
     CircularProgress,
     IconButton,
@@ -17,91 +15,35 @@ import {
 } from "@mui/material";
 import AddPhotoAlternateIcon from "@mui/icons-material/AddPhotoAlternate";
 import CloseIcon from "@mui/icons-material/Close";
-// import { mainCategory } from "../../../data/category/mainCategory";
-import { menLevelTwo } from "../../../data/category/levelTwo/menLevelTwo";
-import { womenLevelTwo } from "../../../data/category/levelTwo/womenLevelTwo";
-import { menLevelThree } from "../../../data/category/levelThree/menLevelThree";
-import { womenLevelThree } from "../../../data/category/levelThree/womenLevelThree";
 import { colors } from "../../../data/Filter/color";
 import { useAppDispatch, useAppSelector } from "../../../ReduxToolkit/Store";
 import { updateProduct } from "../../../ReduxToolkit/Seller/sellerProductSlice";
 import { uploadToCloudinary } from "../../../Util/uploadToCloudinary";
-import { electronicsLevelThree } from "../../../data/category/levelThree/electronicsLevelThree";
-import { electronicsLevelTwo } from "../../../data/category/levelTwo/electronicsLavelTwo";
-import { furnitureLevelTwo } from "../../../data/category/levelTwo/furnitureLevelTwo";
-import { furnitureLevelThree } from "../../../data/category/levelThree/furnitureLevelThree";
 import { useParams } from "react-router-dom";
 import { fetchProductById } from "../../../ReduxToolkit/Customer/ProductSlice";
-import type { Seller } from "../../../types/sellerTypes";
-
-const categoryTwo: { [key: string]: any[] } = {
-    men: menLevelTwo,
-    women: womenLevelTwo,
-    kids: [],
-    home_furniture: furnitureLevelTwo,
-    beauty: [],
-    electronics: electronicsLevelTwo,
-};
-
-const categoryThree: { [key: string]: any[] } = {
-    men: menLevelThree,
-    women: womenLevelThree,
-    kids: [],
-    home_furniture: furnitureLevelThree,
-    beauty: [],
-    electronics: electronicsLevelThree,
-};
-
-const validationSchema = Yup.object({
-    title: Yup.string()
-        .min(5, "Title should be at least 5 characters long")
-        .required("Title is required"),
-    description: Yup.string()
-        .min(10, "Description should be at least 10 characters long")
-        .required("Description is required"),
-    price: Yup.number()
-        .positive("Price should be greater than zero")
-        .required("Price is required"),
-    discountedPrice: Yup.number()
-        .positive("Discounted Price should be greater than zero")
-        .required("Discounted Price is required"),
-    discountPercent: Yup.number()
-        .positive("Discount Percent should be greater than zero")
-        .required("Discount Percent is required"),
-    quantity: Yup.number()
-        .positive("Quantity should be greater than zero")
-        .required("Quantity is required"),
-    color: Yup.string().required("Color is required"),
-    category: Yup.string().required("Category is required"),
-    sizes: Yup.string().required("Sizes are required"),
-})
 
 interface FormValues {
     title: string;
     description: string;
-    mrpPrice: number;
-    sellingPrice: number;
-    quantity: number;
+    mrpPrice: number | string;
+    sellingPrice: number | string;
+    quantity: number | string;
     color: string;
     images: string[];
-    category: any;
     sizes: string;
-    seller: Seller | undefined,
-    createdAt: any,
-    numRatings: number;
-    in_stock: boolean;
 }
+
 const UpdateProductForm = () => {
     const [uploadImage, setUploadingImage] = useState(false);
-    const dispatch = useAppDispatch();
-    const { sellers, sellerProduct, products } = useAppSelector(store => store);
-    const { productId } = useParams();
-
     const [snackbarOpen, setOpenSnackbar] = useState(false);
 
+    const dispatch = useAppDispatch();
+    const sellerProduct = useAppSelector(store => store.sellerProduct);
+    const product = useAppSelector(store => store.products.product);
+    const { productId } = useParams();
+
     const formik = useFormik<FormValues>({
-        initialValues:
-        {
+        initialValues: {
             title: "",
             description: "",
             mrpPrice: 0,
@@ -109,25 +51,29 @@ const UpdateProductForm = () => {
             quantity: 0,
             color: "",
             images: [],
-            category: null,
             sizes: "",
-            seller: undefined,
-            createdAt: null,
-            numRatings: 0,
-            in_stock: true,
         },
-        // validationSchema: validationSchema,
         onSubmit: (values) => {
-            dispatch(updateProduct({ productId: Number(productId), product: values }))
-            console.log(values);
+            // send only the fields the backend lets a seller edit
+            const payload = {
+                title: values.title,
+                description: values.description,
+                mrpPrice: Number(values.mrpPrice) || 0,
+                sellingPrice: Number(values.sellingPrice) || 0,
+                quantity: Number(values.quantity) || 0,
+                color: values.color,
+                images: values.images,
+                sizes: values.sizes,
+            };
+            dispatch(updateProduct({ productId: Number(productId), product: payload }));
         },
     });
 
     const handleImageChange = async (event: any) => {
         const file = event.target.files[0];
+        if (!file) return;
         setUploadingImage(true);
         const image = await uploadToCloudinary(file);
-        // const image = URL.createObjectURL(file);
         formik.setFieldValue("images", [...formik.values.images, image]);
         setUploadingImage(false);
     };
@@ -138,50 +84,37 @@ const UpdateProductForm = () => {
         formik.setFieldValue("images", updatedImages);
     };
 
-    const childCategory = (category: any, parentCategoryId: any) => {
-        return category.filter((child: any) => {
-            // console.log("Category", parentCategoryId, child)
-            return child.parentCategoryId == parentCategoryId;
-        });
-    };
-
-    const handleCloseSnackbar = () => {
-        setOpenSnackbar(false);
-    }
+    // load the product being edited
     useEffect(() => {
         dispatch(fetchProductById(Number(productId)));
-    }, [productId])
+    }, [dispatch, productId]);
 
+    // fill the form once the right product has arrived
     useEffect(() => {
-        if (sellerProduct.productCreated || sellerProduct.error) {
-            setOpenSnackbar(true)
+        if (product && String(product.id) === productId) {
+            formik.setValues({
+                title: product.title || "",
+                description: product.description || "",
+                mrpPrice: product.mrpPrice || 0,
+                sellingPrice: product.sellingPrice || 0,
+                quantity: product.quantity || 0,
+                color: product.color || "",
+                images: product.images || [],
+                sizes: product.sizes || "",
+            });
         }
-    }, [sellerProduct.productCreated, sellerProduct.error])
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [product, productId]);
 
     useEffect(() => {
-        formik.setValues({
-
-            title: products.product?.title || "",
-            description: products.product?.description || "",
-            mrpPrice: products.product?.mrpPrice || 0,
-            sellingPrice: products.product?.sellingPrice || 0,
-            quantity: products.product?.quantity || 0,
-            color: products.product?.color || "",
-            images: products.product?.images || ["image/"],
-            category: products.product?.category,
-
-            sizes: products.product?.sizes || "",
-            seller: products.product?.seller,
-
-            createdAt: products.product?.createdAt || "",
-            numRatings: products.product?.numRatings || 0,
-            in_stock: products.product?.in_stock || true,
-
-        })
-    }, [products.product])
+        if (sellerProduct.productUpdated || sellerProduct.error) {
+            setOpenSnackbar(true);
+        }
+    }, [sellerProduct.productUpdated, sellerProduct.error]);
 
     return (
         <div>
+            <h1 className="pb-2 font-bold text-xl">Edit Product</h1>
             <form onSubmit={formik.handleSubmit} className="space-y-4 p-4">
                 <Grid container spacing={2}>
                     <Grid className="flex flex-wrap gap-5" size={12}>
@@ -206,24 +139,17 @@ const UpdateProductForm = () => {
 
                         <div className="flex flex-wrap gap-2">
                             {formik.values.images.map((image, index) => (
-                                <div className="relative">
+                                <div className="relative" key={index}>
                                     <img
                                         className="w-24 h-24 object-cover"
-                                        key={index}
                                         src={image}
                                         alt={`ProductImage ${index + 1}`}
                                     />
                                     <IconButton
                                         onClick={() => handleRemoveImage(index)}
-                                        className=""
                                         size="small"
                                         color="error"
-                                        sx={{
-                                            position: "absolute",
-                                            top: 0,
-                                            right: 0,
-                                            outline: "none",
-                                        }}
+                                        sx={{ position: "absolute", top: 0, right: 0, outline: "none" }}
                                     >
                                         <CloseIcon sx={{ fontSize: "1rem" }} />
                                     </IconButton>
@@ -231,11 +157,8 @@ const UpdateProductForm = () => {
                             ))}
                         </div>
                     </Grid>
-                    <Grid
-                        size={{
-                            xs: 12,
-                            sm: 12
-                        }}>
+
+                    <Grid size={12}>
                         <TextField
                             fullWidth
                             id="title"
@@ -243,16 +166,11 @@ const UpdateProductForm = () => {
                             label="Title"
                             value={formik.values.title}
                             onChange={formik.handleChange}
-                            error={formik.touched.title && Boolean(formik.errors.title)}
-                            helperText={formik.touched.title && formik.errors.title}
                             required
                         />
                     </Grid>
-                    <Grid
-                        size={{
-                            xs: 12,
-                            sm: 12
-                        }}>
+
+                    <Grid size={12}>
                         <TextField
                             multiline
                             rows={4}
@@ -262,38 +180,24 @@ const UpdateProductForm = () => {
                             label="Description"
                             value={formik.values.description}
                             onChange={formik.handleChange}
-                            error={
-                                formik.touched.description && Boolean(formik.errors.description)
-                            }
-                            helperText={formik.touched.description && formik.errors.description}
                             required
                         />
                     </Grid>
-                    <Grid
-                        size={{
-                            xs: 12,
-                            sm: 6,
-                            lg: 3
-                        }}>
+
+                    <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
                         <TextField
                             fullWidth
-                            id="mrp_price"
+                            id="mrpPrice"
                             name="mrpPrice"
                             label="MRP Price"
                             type="number"
                             value={formik.values.mrpPrice}
                             onChange={formik.handleChange}
-                            error={formik.touched.mrpPrice && Boolean(formik.errors.mrpPrice)}
-                            helperText={formik.touched.mrpPrice && formik.errors.mrpPrice}
                             required
                         />
                     </Grid>
-                    <Grid
-                        size={{
-                            xs: 12,
-                            sm: 6,
-                            lg: 3
-                        }}>
+
+                    <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
                         <TextField
                             fullWidth
                             id="sellingPrice"
@@ -302,28 +206,25 @@ const UpdateProductForm = () => {
                             type="number"
                             value={formik.values.sellingPrice}
                             onChange={formik.handleChange}
-                            error={
-                                formik.touched.sellingPrice &&
-                                Boolean(formik.errors.sellingPrice)
-                            }
-                            helperText={
-                                formik.touched.sellingPrice && formik.errors.sellingPrice
-                            }
                             required
                         />
                     </Grid>
 
-                    <Grid
-                        size={{
-                            xs: 12,
-                            sm: 6,
-                            lg: 3
-                        }}>
-                        <FormControl
+                    <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
+                        <TextField
                             fullWidth
-                            error={formik.touched.color && Boolean(formik.errors.color)}
+                            id="quantity"
+                            name="quantity"
+                            label="Stock Quantity"
+                            type="number"
+                            value={formik.values.quantity}
+                            onChange={formik.handleChange}
                             required
-                        >
+                        />
+                    </Grid>
+
+                    <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
+                        <FormControl fullWidth required>
                             <InputLabel id="color-label">Color</InputLabel>
                             <Select
                                 labelId="color-label"
@@ -336,30 +237,23 @@ const UpdateProductForm = () => {
                                 <MenuItem value="">
                                     <em>None</em>
                                 </MenuItem>
-
-                                {colors.map((color, index) => <MenuItem value={color.name}>
-                                    <div className="flex gap-3">
-                                        <span style={{ backgroundColor: color.hex }} className={`h-5 w-5 rounded-full ${color.name === "White" ? "border" : ""}`}></span>
-                                        <p>{color.name}</p>
-                                    </div>
-                                </MenuItem>)}
+                                {colors.map((color) => (
+                                    <MenuItem key={color.name} value={color.name}>
+                                        <div className="flex gap-3">
+                                            <span
+                                                style={{ backgroundColor: color.hex }}
+                                                className={`h-5 w-5 rounded-full ${color.name === "White" ? "border" : ""}`}
+                                            ></span>
+                                            <p>{color.name}</p>
+                                        </div>
+                                    </MenuItem>
+                                ))}
                             </Select>
-                            {formik.touched.color && formik.errors.color && (
-                                <FormHelperText>{formik.errors.color}</FormHelperText>
-                            )}
                         </FormControl>
                     </Grid>
-                    <Grid
-                        size={{
-                            xs: 12,
-                            sm: 6,
-                            lg: 3
-                        }}>
-                        <FormControl
-                            fullWidth
-                            error={formik.touched.sizes && Boolean(formik.errors.sizes)}
-                            required
-                        >
+
+                    <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
+                        <FormControl fullWidth required>
                             <InputLabel id="sizes-label">Sizes</InputLabel>
                             <Select
                                 labelId="sizes-label"
@@ -378,12 +272,8 @@ const UpdateProductForm = () => {
                                 <MenuItem value="L">L</MenuItem>
                                 <MenuItem value="XL">XL</MenuItem>
                             </Select>
-                            {formik.touched.sizes && formik.errors.sizes && (
-                                <FormHelperText>{formik.errors.sizes}</FormHelperText>
-                            )}
                         </FormControl>
                     </Grid>
-
 
                     <Grid size={12}>
                         <Button
@@ -394,24 +284,29 @@ const UpdateProductForm = () => {
                             type="submit"
                             disabled={sellerProduct.loading}
                         >
-                            {sellerProduct.loading ? <CircularProgress size="small"
-                                sx={{ width: "27px", height: "27px" }} /> : "Update Product"}
+                            {sellerProduct.loading ? (
+                                <CircularProgress size="small" sx={{ width: "27px", height: "27px" }} />
+                            ) : (
+                                "Update Product"
+                            )}
                         </Button>
                     </Grid>
                 </Grid>
             </form>
+
             <Snackbar
                 anchorOrigin={{ vertical: "top", horizontal: "right" }}
-                open={snackbarOpen} autoHideDuration={6000}
-                onClose={handleCloseSnackbar}
+                open={snackbarOpen}
+                autoHideDuration={6000}
+                onClose={() => setOpenSnackbar(false)}
             >
                 <Alert
-                    onClose={handleCloseSnackbar}
+                    onClose={() => setOpenSnackbar(false)}
                     severity={sellerProduct.error ? "error" : "success"}
                     variant="filled"
-                    sx={{ width: '100%' }}
+                    sx={{ width: "100%" }}
                 >
-                    {sellerProduct.error ? sellerProduct.error : "Product created successfully"}
+                    {sellerProduct.error ? sellerProduct.error : "Product updated successfully"}
                 </Alert>
             </Snackbar>
         </div>

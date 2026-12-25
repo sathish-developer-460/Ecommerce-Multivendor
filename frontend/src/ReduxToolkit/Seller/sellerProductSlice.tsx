@@ -18,10 +18,8 @@ export const fetchSellerProducts = createAsyncThunk<Product[], any>(
       const response = await api.get<Product[]>(API_URL, {
         headers: { Authorization: `Bearer ${jwt}` },
       });
-      console.log("seller products ", response.data);
       return response.data;
     } catch (error: any) {
-      console.log("error ", error.response);
       return rejectWithValue(error.response?.data || { message: error.message });
     }
   }
@@ -37,10 +35,8 @@ export const createProduct = createAsyncThunk<
       const response = await api.post<Product>(API_URL, request, {
         headers: { Authorization: `Bearer ${jwt}` },
       });
-      console.log("product created ", response.data);
       return response.data;
     } catch (error: any) {
-      console.log("error ", error.response);
       return rejectWithValue(error.response?.data || { message: error.message });
     }
   }
@@ -56,17 +52,14 @@ export const updateProduct = createAsyncThunk<
       const response = await api.put(`${API_URL}/${productId}`, product, {
         headers: { Authorization: `Bearer ${localStorage.getItem("jwt")}` },
       });
-      console.log("product updated ", response.data);
       return response.data;
     } catch (error: any) {
-      console.log("error ", error);
       return rejectWithValue(error.response?.data || { message: error.message });
     }
   }
 );
 
-// NOTE: your backend has no "/{productId}/stock" endpoint yet,
-// so this will return 404 until you add one in SellerProductController.
+// NOTE: the backend has no "/{productId}/stock" endpoint, so this is unused.
 export const updateProductStock = createAsyncThunk<any, any>(
   "sellerProduct/updateProductStock",
   async (productId, { rejectWithValue }) => {
@@ -74,14 +67,10 @@ export const updateProductStock = createAsyncThunk<any, any>(
       const response = await api.patch(
         `${API_URL}/${productId}/stock`,
         {},
-        {
-          headers: { Authorization: `Bearer ${localStorage.getItem("jwt")}` },
-        }
+        { headers: { Authorization: `Bearer ${localStorage.getItem("jwt")}` } }
       );
-      console.log("product stock updated ", response.data);
       return response.data;
     } catch (error: any) {
-      console.log("error ", error);
       return rejectWithValue(error.response?.data || { message: error.message });
     }
   }
@@ -105,6 +94,7 @@ interface SellerProductState {
   loading: boolean;
   error: string | null;
   productCreated: boolean;
+  productUpdated: boolean;
 }
 
 const initialState: SellerProductState = {
@@ -112,6 +102,7 @@ const initialState: SellerProductState = {
   loading: false,
   error: null,
   productCreated: false,
+  productUpdated: false,
 };
 
 const sellerProductSlice = createSlice({
@@ -124,6 +115,7 @@ const sellerProductSlice = createSlice({
         state.loading = true;
         state.error = null;
         state.productCreated = false;
+        state.productUpdated = false;
       })
       .addCase(
         fetchSellerProducts.fulfilled,
@@ -157,6 +149,7 @@ const sellerProductSlice = createSlice({
       .addCase(updateProduct.pending, (state) => {
         state.loading = true;
         state.error = null;
+        state.productUpdated = false;
       })
       .addCase(
         updateProduct.fulfilled,
@@ -168,10 +161,12 @@ const sellerProductSlice = createSlice({
             state.products[index] = action.payload;
           }
           state.loading = false;
+          state.productUpdated = true;
         }
       )
       .addCase(updateProduct.rejected, (state, action) => {
         state.loading = false;
+        state.productUpdated = false;
         state.error = getErrorMessage(action.payload, "Failed to update product");
       })
       .addCase(

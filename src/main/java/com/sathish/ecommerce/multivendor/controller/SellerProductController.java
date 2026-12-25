@@ -2,6 +2,7 @@ package com.sathish.ecommerce.multivendor.controller;
 
 import java.util.List;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -18,6 +19,7 @@ import com.sathish.ecommerce.multivendor.exceptions.ProductException;
 import com.sathish.ecommerce.multivendor.modal.Product;
 import com.sathish.ecommerce.multivendor.modal.Seller;
 import com.sathish.ecommerce.multivendor.request.CreateProductRequest;
+import com.sathish.ecommerce.multivendor.response.ApiResponse;
 import com.sathish.ecommerce.multivendor.service.ProductService;
 import com.sathish.ecommerce.multivendor.service.SellerService;
 
@@ -41,29 +43,72 @@ public class SellerProductController {
     @PostMapping()
     public ResponseEntity<Product> createProduct(
             @RequestBody CreateProductRequest request,
-            // access the authorization header and jwt token from the Authorization Header;
             @RequestHeader("Authorization") String jwt)
             throws Exception {
-        System.out.println("error ------- " + jwt);
         Seller seller = sellerService.getSellerProfile(jwt);
         Product product = productService.CreateProduct(request, seller);
         return new ResponseEntity<>(product, HttpStatus.CREATED);
     }
 
     @DeleteMapping("/{productId}")
-    public ResponseEntity<Void> deleteProduct(@PathVariable Long productId) {
+    public ResponseEntity<ApiResponse> deleteProduct(
+            @PathVariable Long productId,
+            @RequestHeader("Authorization") String jwt) throws Exception {
+
+        Seller seller = sellerService.getSellerProfile(jwt);
+
+        Product existing;
+        try {
+            existing = productService.findProductById(productId);
+        } catch (ProductException e) {
+            return reply(HttpStatus.NOT_FOUND, "Product not found");
+        }
+
+        if (!isOwner(existing, seller)) {
+            return reply(HttpStatus.FORBIDDEN, "You can only delete your own products");
+        }
+
         try {
             productService.deleteProduct(productId);
-            return new ResponseEntity<>(HttpStatus.OK);
-        } catch (ProductException e) {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        } catch (DataIntegrityViolationException e) {
+            // product is referenced by carts, orders or wishlists
+            return reply(HttpStatus.CONFLICT,
+                    "This product is used in carts or orders and cannot be deleted");
         }
+        return reply(HttpStatus.OK, "Product deleted");
     }
 
     @PutMapping("/{productId}")
-    public ResponseEntity<Product> updateProduct(@PathVariable Long productId, @RequestBody Product product)
-            throws ProductException {
-        Product updateProduct = productService.updateProduct(productId, product);
-        return new ResponseEntity<>(updateProduct, HttpStatus.OK);
+    public ResponseEntity<?> updateProduct(
+            @PathVariable Long productId,
+            @RequestBody Product product,
+            @RequestHeader("Authorization") String jwt) throws Exception {
+
+        Seller seller = sellerService.getSellerProfile(jwt);
+
+        Product existing;
+        try {
+            existing = productService.findProductById(productId);
+        } catch (ProductException e) {
+            return reply(HttpStatus.NOT_FOUND, "Product not found");
+        }
+
+        if (!isOwner(existing, seller)) {
+            return reply(HttpStatus.FORBIDDEN, "You can only edit your own products");
+        }
+
+        Product updated = productService.updateProduct(productId, product);
+        return new ResponseEntity<>(updated, HttpStatus.OK);
+    }
+
+    private boolean isOwner(Product product, Seller seller) {
+        return product.getSeller() != null
+                && product.getSeller().getId().equals(seller.getId());
+    }
+
+    private ResponseEntity<ApiResponse> reply(HttpStatus status, String message) {
+        ApiResponse res = new ApiResponse();
+        res.setMessage(message);
+        return new ResponseEntity<>(res, status);
     }
 }
