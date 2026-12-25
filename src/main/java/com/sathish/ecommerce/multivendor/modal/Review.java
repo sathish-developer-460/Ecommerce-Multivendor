@@ -18,7 +18,6 @@ import lombok.*;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@EqualsAndHashCode
 public class Review {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)

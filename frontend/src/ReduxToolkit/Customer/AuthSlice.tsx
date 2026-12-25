@@ -26,11 +26,11 @@ const initialState: AuthState = {
 // Define the base URL for the API
 const API_URL = '/auth';
 
-export const sendLoginSignupOtp = createAsyncThunk<ApiResponse, { email: string }>(
+export const sendLoginSignupOtp = createAsyncThunk<ApiResponse, { email: string; role?: string }>(
     'auth/sendLoginSignupOtp',
-    async ({ email } : {email:string}, { rejectWithValue }) => {
+    async ({ email, role }, { rejectWithValue }) => {   // CHANGE: take role
         try {
-            const response = await api.post(`${API_URL}/sent/login-signup-otp`, { email });
+            const response = await api.post(`${API_URL}/sent/login-signup-otp`, { email, role });   // CHANGE: send role
             console.log("otp sent successfully",response.data);
             return response.data;
         } catch (error:any) {
@@ -39,7 +39,6 @@ export const sendLoginSignupOtp = createAsyncThunk<ApiResponse, { email: string 
         }
     }
 );
-
 export const signup = createAsyncThunk<AuthResponse, SignupRequest>(
     'auth/signup',
     async (signupRequest, { rejectWithValue }) => {

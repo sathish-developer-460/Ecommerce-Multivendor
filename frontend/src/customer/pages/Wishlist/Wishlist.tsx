@@ -1,23 +1,29 @@
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
 import { useAppDispatch, useAppSelector } from '../../../ReduxToolkit/Store'
 import { getWishlistByUserId } from '../../../ReduxToolkit/Customer/WishlistSlice';
 import WishlistProductCard from './WishlistProductCard';
 
 const Wishlist = () => {
     const dispatch = useAppDispatch();
-    const { wishlist } = useAppSelector(store => store)
- 
+    const wishlist = useAppSelector(store => store.wishlist)
 
-    console.log("wishlist", wishlist)
+    useEffect(() => {
+        if (localStorage.getItem("jwt")) {
+            dispatch(getWishlistByUserId());
+        }
+    }, [dispatch]);
+
+    const products = wishlist.wishlist?.products || [];
+
     return (
         <div className='h-[85vh] p-5 lg:p-20'>
-            {wishlist.wishlist?.products.length ?
+            {products.length > 0 ?
                 <section>
-                    <h1><strong>My Wishlist</strong> {wishlist.wishlist.products.length} items</h1>
+                    <h1><strong>My Wishlist</strong> {products.length} items</h1>
                     <div className='pt-10 flex flex-wrap gap-5'>
-
-                        {wishlist.wishlist?.products?.map((item) => <WishlistProductCard item={item} />)}
-
+                        {products.map((item) => (
+                            <WishlistProductCard key={item.id} item={item} />
+                        ))}
                     </div>
                 </section> :
                 <div className="h-full flex justify-center items-center flex-col">
@@ -27,7 +33,6 @@ const Wishlist = () => {
                             there is nothing in your wishlist, lets add some items
                         </p>
                     </div>
-
                 </div>}
         </div>
     )

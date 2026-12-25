@@ -8,21 +8,19 @@ const initialState: WishlistState = {
   error: null,
 };
 
+const authHeader = () => ({
+  headers: { Authorization: `Bearer ${localStorage.getItem("jwt")}` },
+});
+
 export const getWishlistByUserId = createAsyncThunk(
   "wishlist/getWishlistByUserId",
-  async (_, { rejectWithValue }) => {
+  async (_: void, { rejectWithValue }) => {
     try {
-      const response = await api.get(`/api/wishlist`, {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("jwt")}`,
-        },
-      });
-      console.log("wishlist fetch ", response.data);
+      const response = await api.get(`/api/wishlist`, authHeader());
       return response.data;
     } catch (error: any) {
-      console.log("error ", error);
       return rejectWithValue(
-        error.response?.data.message || "Failed to fetch wishlist"
+        error.response?.data?.message || "Failed to fetch wishlist"
       );
     }
   }
@@ -30,31 +28,22 @@ export const getWishlistByUserId = createAsyncThunk(
 
 export const addProductToWishlist = createAsyncThunk(
   "wishlist/addProductToWishlist",
-  async (
-    { productId }: {productId: number },
-    { rejectWithValue }
-  ) => {
+  async ({ productId }: { productId: number }, { rejectWithValue }) => {
     try {
       const response = await api.post(
         `/api/wishlist/add-product/${productId}`,
-        { },
-        {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("jwt")}`,
-          },
-        }
+        {},
+        authHeader()
       );
-      console.log(" add product ", response.data);
       return response.data;
     } catch (error: any) {
       return rejectWithValue(
-        error.response?.data.message || "Failed to add product to wishlist"
+        error.response?.data?.message || "Failed to add product to wishlist"
       );
     }
   }
 );
 
-// Slice
 const wishlistSlice = createSlice({
   name: "wishlist",
   initialState,
@@ -66,7 +55,6 @@ const wishlistSlice = createSlice({
     },
   },
   extraReducers: (builder) => {
-    // getWishlistByUserId
     builder.addCase(getWishlistByUserId.pending, (state) => {
       state.loading = true;
       state.error = null;
@@ -78,15 +66,11 @@ const wishlistSlice = createSlice({
         state.loading = false;
       }
     );
-    builder.addCase(
-      getWishlistByUserId.rejected,
-      (state, action: PayloadAction<any>) => {
-        state.loading = false;
-        state.error = action.payload;
-      }
-    );
+    builder.addCase(getWishlistByUserId.rejected, (state, action) => {
+      state.loading = false;
+      state.error = (action.payload as string) || "Failed to fetch wishlist";
+    });
 
-    // addProductToWishlist
     builder.addCase(addProductToWishlist.pending, (state) => {
       state.loading = true;
       state.error = null;
@@ -98,13 +82,10 @@ const wishlistSlice = createSlice({
         state.loading = false;
       }
     );
-    builder.addCase(
-      addProductToWishlist.rejected,
-      (state, action: PayloadAction<any>) => {
-        state.loading = false;
-        state.error = action.payload;
-      }
-    );
+    builder.addCase(addProductToWishlist.rejected, (state, action) => {
+      state.loading = false;
+      state.error = (action.payload as string) || "Failed to add product";
+    });
   },
 });
 

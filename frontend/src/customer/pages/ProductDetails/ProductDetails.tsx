@@ -19,6 +19,7 @@ import { useAppDispatch, useAppSelector } from "../../../ReduxToolkit/Store";
 import { fetchProductById, getAllProducts } from "../../../ReduxToolkit/Customer/ProductSlice";
 import { addItemToCart } from "../../../ReduxToolkit/Customer/CartSlice";
 import { fetchReviewsByProductId } from "../../../ReduxToolkit/Customer/ReviewSlice";
+import { addProductToWishlist } from "../../../ReduxToolkit/Customer/WishlistSlice"; // CHANGE
 
 const modalStyle = {
     position: "absolute" as const,
@@ -52,10 +53,18 @@ const ProductDetails = () => {
     }, [productId, categoryId, dispatch]);
 
     const handleAddCart = () => {
+        if (!localStorage.getItem("jwt")) { navigate("/login"); return; } // CHANGE
+
         dispatch(addItemToCart({
             jwt: localStorage.getItem("jwt"),
             request: { productId: Number(productId), size: "FREE", quantity },
         }));
+    };
+
+    const handleAddWishlist = () => { // CHANGE
+        if (!localStorage.getItem("jwt")) { navigate("/login"); return; }
+
+        dispatch(addProductToWishlist({ productId: Number(productId) }));
     };
 
     return (
@@ -138,7 +147,8 @@ const ProductDetails = () => {
                             startIcon={<AddShoppingCartIcon />} sx={{ py: "1rem" }}>
                             Add To Bag
                         </Button>
-                        <Button fullWidth variant="outlined" startIcon={<FavoriteBorderIcon />} sx={{ py: "1rem" }}>
+                        <Button onClick={handleAddWishlist} fullWidth variant="outlined"
+                            startIcon={<FavoriteBorderIcon />} sx={{ py: "1rem" }}> {/* CHANGE */}
                             Wishlist
                         </Button>
                     </div>

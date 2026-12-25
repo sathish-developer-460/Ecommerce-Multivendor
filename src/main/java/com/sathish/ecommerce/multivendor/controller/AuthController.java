@@ -47,11 +47,7 @@ public class AuthController {
 
     @PostMapping("/signin")
     public ResponseEntity<AuthResponse> loginHandler(@RequestBody LoginRequest request) throws Exception {
-
-        AuthResponse authResponse = (AuthResponse) authService.getClass()
-                .getMethod("signing", request.getClass())
-                .invoke(authService, request);
-
+        AuthResponse authResponse = authService.signing(request);
         return ResponseEntity.ok(authResponse);
     }
 }

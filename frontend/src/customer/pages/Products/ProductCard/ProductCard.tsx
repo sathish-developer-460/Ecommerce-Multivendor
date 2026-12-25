@@ -48,15 +48,19 @@ const ProductCard: React.FC<ProductCardProps> = ({ item }) => {
 
     const handleAddWishlist = (event: MouseEvent) => {
         event.stopPropagation();
+        if (!localStorage.getItem("jwt")) {
+            navigate("/login");   // wishlist needs a logged-in customer
+            return;
+        }
         if (item.id) dispatch(addProductToWishlist({ productId: item.id }));
     };
 
     useEffect(() => {
         let interval: any;
-        if (isHovered) {
+        if (isHovered && item.images.length > 0) {
             interval = setInterval(() => {
                 setCurrentImage((prevImage) => (prevImage + 1) % item.images.length);
-            }, 1000); // Change image every 1 second
+            }, 1000);
         }
         return () => clearInterval(interval);
     }, [isHovered, item.images.length]);
@@ -110,21 +114,19 @@ const ProductCard: React.FC<ProductCardProps> = ({ item }) => {
 
                             {!isSeller && (
                                 <div className="flex gap-3">
-                                    {wishlist.wishlist && (
-                                        <Button
-                                            variant="contained"
-                                            color="secondary"
-                                            sx={{ zIndex: 10 }}
-                                            className=" z-50"
-                                            onClick={handleAddWishlist}
-                                        >
-                                            {isWishlisted(wishlist.wishlist, item) ? (
-                                                <FavoriteIcon sx={{ color: teal[500] }} />
-                                            ) : (
-                                                <FavoriteBorderIcon sx={{ color: "gray" }} />
-                                            )}
-                                        </Button>
-                                    )}
+                                    <Button
+                                        variant="contained"
+                                        color="secondary"
+                                        sx={{ zIndex: 10 }}
+                                        className=" z-50"
+                                        onClick={handleAddWishlist}
+                                    >
+                                        {isWishlisted(wishlist.wishlist, item) ? (
+                                            <FavoriteIcon sx={{ color: teal[500] }} />
+                                        ) : (
+                                            <FavoriteBorderIcon sx={{ color: "gray" }} />
+                                        )}
+                                    </Button>
                                     <Button onClick={handleShowChatBot} color="secondary" variant="contained">
                                         <ModeCommentIcon sx={{ color: teal[500] }} />
                                     </Button>
@@ -136,7 +138,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ item }) => {
                 <div className="details pt-3 space-y-1 group-hover-effect  rounded-md ">
                     <div className="name space-y ">
                         <h1 className="font-semibold text-lg">
-                            {item.seller?.businessDetails.businessName}
+                            {item.seller?.businessDetails?.businessName}
                         </h1>
                         <p className="">{item.title}</p>
                     </div>

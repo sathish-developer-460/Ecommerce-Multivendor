@@ -38,7 +38,10 @@ const LoginForm = () => {
 
     const handleResendOTP = () => {
         // Implement OTP resend logic
-        dispatch(sendLoginSignupOtp({ email: "signing_"+formik.values.email }))
+        dispatch(sendLoginSignupOtp({ 
+            email: "signing_" + formik.values.email, 
+            role:"ROLE_CUSTOMER"
+         }));
         console.log('Resend OTP');
         setTimer(30);
         setIsTimerActive(true);
