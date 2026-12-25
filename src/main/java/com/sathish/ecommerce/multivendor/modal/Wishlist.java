@@ -20,7 +20,6 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@EqualsAndHashCode
 public class Wishlist {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)

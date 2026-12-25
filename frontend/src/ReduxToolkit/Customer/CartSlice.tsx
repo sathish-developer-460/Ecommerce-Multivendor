@@ -134,10 +134,10 @@ const cartSlice = createSlice({
         state.loading = true;
         state.error = null;
       })
-      .addCase(
+          .addCase(
         addItemToCart.fulfilled,
         (state, action: PayloadAction<CartItem>) => {
-          if (state.cart) {
+          if (state.cart && !state.cart.cartItems.some((item: CartItem) => item.id === action.payload.id)) {
             state.cart.cartItems.push(action.payload);
           }
           state.loading = false;

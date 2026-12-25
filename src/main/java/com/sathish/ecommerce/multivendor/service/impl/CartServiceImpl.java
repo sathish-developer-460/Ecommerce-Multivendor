@@ -32,9 +32,7 @@ public class CartServiceImpl implements CartService {
 
             cartItem.setMrpPrice(quantity * product.getMrpPrice());
             cartItem.setSellingPrice(quantity * product.getSellingPrice());
-            cartItem.setMrpPrice(quantity * product.getMrpPrice());
-            cart.getCartItems().add(cartItem);
-            cartItem.setCart(cart);
+            cartItem.setCart(cart); // CHANGE: removed cart.getCartItems().add(cartItem)
             return cartItemRepository.save(cartItem);
         }
         return isPresent;
@@ -43,20 +41,26 @@ public class CartServiceImpl implements CartService {
     @Override
     public Cart findUserCart(User user) {
         Cart cart = cartRepository.findByUserId(user.getId());
+        if (cart == null) { // create the cart if missing
+            cart = new Cart();
+            cart.setUser(user);
+            cart = cartRepository.save(cart);
+        }
         int totalPrice = 0;
         Double totalDiscountedPrice = 0.0;
         int totalItem = 0;
-        for (CartItem cartItem : cart.getCartItems()) {
-            totalPrice += cartItem.getMrpPrice();
-            totalDiscountedPrice += cartItem.getSellingPrice();
-            totalItem += cartItem.getQuantity();
+        if (cart.getCartItems() != null) { // a new cart may have no list
+            for (CartItem cartItem : cart.getCartItems()) {
+                totalPrice += cartItem.getMrpPrice();
+                totalDiscountedPrice += cartItem.getSellingPrice();
+                totalItem += cartItem.getQuantity();
+            }
         }
         cart.setTotalMrpPrice(totalPrice);
         cart.setTotalItem(totalItem);
         cart.setTotalSellingPrice(totalDiscountedPrice);
         // totalPrice=> MrpPrice & totalDiscountedPrice => SellingPrice
         cart.setDiscount(calculateDiscountPercentage(totalPrice, totalDiscountedPrice));
-        cart.setTotalItem(totalItem);
         return cart;
     }
 
