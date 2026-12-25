@@ -23,6 +23,7 @@ import com.sathish.ecommerce.multivendor.modal.Seller;
 import com.sathish.ecommerce.multivendor.repository.CategoryRepository;
 import com.sathish.ecommerce.multivendor.repository.ProductRepository;
 import com.sathish.ecommerce.multivendor.request.CreateProductRequest;
+import com.sathish.ecommerce.multivendor.request.UpdateProductRequest;
 import com.sathish.ecommerce.multivendor.service.ProductService;
 
 @Service
@@ -94,31 +95,30 @@ public class ProductServiceImpl implements ProductService {
     // seller, category, createdAt and reviews are never taken from the request
     // body.
     @Override
-    public Product updateProduct(Long productId, Product product) throws ProductException {
+    public Product updateProduct(Long productId, UpdateProductRequest request) throws ProductException {
         Product existing = findProductById(productId);
 
-        if (product.getTitle() != null) {
-            existing.setTitle(product.getTitle());
-        }
-        if (product.getDescription() != null) {
-            existing.setDescription(product.getDescription());
-        }
-        if (product.getColor() != null) {
-            existing.setColor(product.getColor());
-        }
-        if (product.getSizes() != null) {
-            existing.setSizes(product.getSizes());
-        }
-        if (product.getImages() != null) {
+        if (request.getTitle() != null)
+            existing.setTitle(request.getTitle());
+        if (request.getDescription() != null)
+            existing.setDescription(request.getDescription());
+        if (request.getColor() != null)
+            existing.setColor(request.getColor());
+        if (request.getSizes() != null)
+            existing.setSizes(request.getSizes());
+        if (request.getImages() != null) {
             existing.getImages().clear();
-            existing.getImages().addAll(product.getImages());
+            existing.getImages().addAll(request.getImages());
+        }
+        if (request.getQuantity() != null) {
+            existing.setQuantity(Math.max(request.getQuantity(), 0));
         }
 
-        existing.setQuantity(Math.max(product.getQuantity(), 0));
-        existing.setMrpPrice(product.getMrpPrice());
-        existing.setSellingPrice(product.getSellingPrice());
-        existing.setDiscountPercent(
-                calculateDiscountPercentage(product.getMrpPrice(), product.getSellingPrice()));
+        int mrp = request.getMrpPrice() != null ? request.getMrpPrice() : existing.getMrpPrice();
+        int selling = request.getSellingPrice() != null ? request.getSellingPrice() : existing.getSellingPrice();
+        existing.setMrpPrice(mrp);
+        existing.setSellingPrice(selling);
+        existing.setDiscountPercent(calculateDiscountPercentage(mrp, selling));
 
         return productRepository.save(existing);
     }

@@ -19,6 +19,7 @@ import com.sathish.ecommerce.multivendor.exceptions.ProductException;
 import com.sathish.ecommerce.multivendor.modal.Product;
 import com.sathish.ecommerce.multivendor.modal.Seller;
 import com.sathish.ecommerce.multivendor.request.CreateProductRequest;
+import com.sathish.ecommerce.multivendor.request.UpdateProductRequest;
 import com.sathish.ecommerce.multivendor.response.ApiResponse;
 import com.sathish.ecommerce.multivendor.service.ProductService;
 import com.sathish.ecommerce.multivendor.service.SellerService;
@@ -81,7 +82,7 @@ public class SellerProductController {
     @PutMapping("/{productId}")
     public ResponseEntity<?> updateProduct(
             @PathVariable Long productId,
-            @RequestBody Product product,
+            @RequestBody UpdateProductRequest request,
             @RequestHeader("Authorization") String jwt) throws Exception {
 
         Seller seller = sellerService.getSellerProfile(jwt);
@@ -97,7 +98,7 @@ public class SellerProductController {
             return reply(HttpStatus.FORBIDDEN, "You can only edit your own products");
         }
 
-        Product updated = productService.updateProduct(productId, product);
+        Product updated = productService.updateProduct(productId, request);
         return new ResponseEntity<>(updated, HttpStatus.OK);
     }
 

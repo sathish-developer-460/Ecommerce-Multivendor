@@ -8,13 +8,14 @@ import com.sathish.ecommerce.multivendor.exceptions.ProductException;
 import com.sathish.ecommerce.multivendor.modal.Product;
 import com.sathish.ecommerce.multivendor.modal.Seller;
 import com.sathish.ecommerce.multivendor.request.CreateProductRequest;
+import com.sathish.ecommerce.multivendor.request.UpdateProductRequest;
 
 public interface ProductService {
     public Product CreateProduct(CreateProductRequest request, Seller seller) throws ProductException;
 
     public void deleteProduct(Long productId) throws ProductException;
 
-    public Product updateProduct(Long productId, Product product) throws ProductException;
+    public Product updateProduct(Long productId, UpdateProductRequest request) throws ProductException;
 
     public Product findProductById(Long productId) throws ProductException;
 
